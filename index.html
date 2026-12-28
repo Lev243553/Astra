@@ -1,0 +1,5417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ASTRA 2.0</title>
+
+<style>
+/* ==========================================
+   ASTRA 2.0 — BLACK EDITION
+   MOBILE FIRST
+========================================== */
+
+:root {
+  color-scheme: dark;
+  --black: #000;
+  --surface: #101010;
+  --surface2: #171717;
+  --line: rgba(255,255,255,.105);
+  --line2: rgba(255,255,255,.17);
+  --text: #f7f7f7;
+  --muted: #898989;
+  --blue: #1975ff;
+  --blue2: #0058e8;
+  --safe-top: env(safe-area-inset-top,0px);
+  --safe-bottom: env(safe-area-inset-bottom,0px);
+  --vh: 100dvh;
+  --ease: cubic-bezier(.22,.85,.28,1);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--text);
+  font-family:
+    -apple-system,BlinkMacSystemFont,
+    "SF Pro Display","Segoe UI",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+button,input,textarea,select {
+  font: inherit;
+  color: inherit;
+}
+
+button,a,select {
+  touch-action: manipulation;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #8fbaff;
+  outline-offset: 3px;
+}
+
+input,textarea,select {
+  outline: none;
+}
+
+input,textarea {
+  font-size: 16px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+::-webkit-scrollbar {
+  width: 3px;
+  height: 3px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #303030;
+  border-radius: 10px;
+}
+
+::selection {
+  background: #214e91;
+}
+
+.icon {
+  width: 23px;
+  height: 23px;
+}
+
+.flex {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font-size: 12px;
+}
+
+.eyebrow {
+  color: #747474;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.glass {
+  background:
+    linear-gradient(145deg,
+      rgba(255,255,255,.085),
+      rgba(255,255,255,.045));
+  border: 1px solid var(--line);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.035),
+    0 7px 30px rgba(0,0,0,.28);
+  backdrop-filter: blur(28px) saturate(125%);
+  -webkit-backdrop-filter: blur(28px) saturate(125%);
+}
+
+/* Spotlight */
+
+button,.light {
+  --x: 50%;
+  --y: 50%;
+  position: relative;
+  isolation: isolate;
+}
+
+button {
+  transition:
+    transform .23s var(--ease),
+    background .23s,
+    border-color .23s,
+    opacity .23s;
+}
+
+button::after,.light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    155px circle at var(--x) var(--y),
+    rgba(255,255,255,.18),
+    rgba(255,255,255,.045) 42%,
+    transparent 77%
+  );
+  transition: opacity .35s;
+}
+
+button.lit::after,
+.light.lit::after {
+  opacity: 1;
+  transition: opacity .06s;
+}
+
+@media (hover:hover) {
+  button:hover::after,
+  .light:hover::after {
+    opacity: 1;
+  }
+
+  button:hover {
+    border-color: rgba(255,255,255,.22);
+  }
+}
+
+button:active:not(:disabled) {
+  transform: scale(.945);
+}
+
+.round {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.primary {
+  color: #050505;
+  background: #f5f5f5;
+  font-weight: 650;
+}
+
+.blue {
+  color: white;
+  background:
+    linear-gradient(150deg,#4292ff 0%,#1975ff 45%,#0056db);
+  border: 1px solid #418aff;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.25),
+    0 5px 23px rgba(0,100,255,.27);
+}
+
+.wide {
+  width: 100%;
+  min-height: 53px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(13px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {opacity: 0}
+  to {opacity: 1}
+}
+
+@keyframes pulse {
+  0%,100% {opacity: .35}
+  50% {opacity: 1}
+}
+
+@keyframes shake {
+  0%,100% {transform: translateX(0)}
+  25% {transform: translateX(-7px)}
+  75% {transform: translateX(7px)}
+}
+
+/* ==========================================
+   ACCESS SCREEN
+========================================== */
+
+#lock,#app {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: var(--vh);
+  background: #000;
+}
+
+#lock {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  padding:
+    max(22px,var(--safe-top))
+    max(22px,env(safe-area-inset-right))
+    max(18px,var(--safe-bottom))
+    max(22px,env(safe-area-inset-left));
+}
+
+.lock-top {
+  width: min(100%,420px);
+  margin: 0 auto;
+  min-height: 32px;
+}
+
+.version {
+  color: #818181;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  letter-spacing: 1.7px;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #aaa;
+  box-shadow: 0 0 10px #777;
+}
+
+.lock-content {
+  width: min(100%,355px);
+  margin: auto;
+  text-align: center;
+  padding: 32px 0;
+  animation: appear .75s var(--ease);
+}
+
+.brand {
+  width: 94px;
+  height: 94px;
+  margin: 0 auto 22px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.brand::before {
+  content: "";
+  position: absolute;
+  inset: -32px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255,255,255,.1),
+    transparent 68%
+  );
+  pointer-events: none;
+}
+
+.brand svg {
+  width: 88px;
+  height: 88px;
+}
+
+.wordmark {
+  font-size: 29px;
+  font-weight: 650;
+  letter-spacing: 9px;
+  text-indent: 9px;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.lock-description {
+  color: #858585;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0 36px;
+}
+
+.pin-wrap {
+  position: relative;
+  width: min(100%,298px);
+  margin: 0 auto;
+}
+
+.pin-cells {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 11px;
+}
+
+.pin-cell {
+  height: clamp(57px,17vw,72px);
+  border: 1px solid #252525;
+  background: #101010;
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: .25s var(--ease);
+}
+
+.pin-cell.empty::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #393939;
+}
+
+.pin-cell.filled {
+  background: #191919;
+  border-color: #444;
+}
+
+.pin-wrap:focus-within .pin-cell.current {
+  border-color: #999;
+  box-shadow: 0 0 20px #ffffff0d;
+}
+
+.pin-wrap.error .pin-cell {
+  border-color: #aa4848;
+}
+
+.pin-wrap.error {
+  animation: shake .29s;
+}
+
+#pin {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: .001;
+  border: 0;
+  caret-color: transparent;
+  background: transparent;
+  font-size: 20px;
+  cursor: text;
+}
+
+#pinError {
+  height: 33px;
+  font-size: 12px;
+  color: #ff8888;
+  padding-top: 9px;
+}
+
+#loginButton {
+  width: min(100%,298px);
+  margin: 0 auto;
+  border-radius: 19px;
+}
+
+#loginButton .icon {
+  width: 21px;
+}
+
+.codes-link {
+  margin: 17px auto 0;
+  padding: 12px 17px;
+  border-radius: 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #999;
+  font-size: 13px;
+}
+
+.codes-link .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.lock-footer {
+  text-align: center;
+  color: #545454;
+  font-size: 11px;
+  padding: 8px 0;
+  letter-spacing: .3px;
+}
+
+/* ==========================================
+   APPLICATION
+========================================== */
+
+#app {
+  display: flex;
+  flex-direction: column;
+  animation: fade .35s;
+}
+
+.topbar {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr minmax(0,auto) 1fr;
+  align-items: center;
+  gap: 10px;
+  padding:
+    calc(var(--safe-top) + 12px)
+    max(15px,env(safe-area-inset-right))
+    12px
+    max(15px,env(safe-area-inset-left));
+  background: #000;
+  z-index: 5;
+}
+
+.topbar > :last-child {
+  justify-self: end;
+}
+
+.model-button {
+  height: 46px;
+  max-width: min(57vw,290px);
+  min-width: 0;
+  border-radius: 25px;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.model-button .icon {
+  width: 19px;
+  height: 19px;
+}
+
+#modelName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#chatArea {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+#hero {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px 18px 40px;
+  text-align: center;
+  animation: appear .65s var(--ease);
+}
+
+.orb-wrap {
+  width: min(62vw,245px);
+  aspect-ratio: 1;
+  position: relative;
+  margin: -15px auto 8px;
+  border-radius: 50%;
+}
+
+#orb {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.hero-title {
+  font-size: clamp(24px,6vw,35px);
+  letter-spacing: -.9px;
+  font-weight: 530;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.hero-description {
+  font-size: 13px;
+  color: #707070;
+  margin: 13px 0 0;
+  line-height: 1.5;
+}
+
+#suggestions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-width: 450px;
+  margin: 27px auto 0;
+}
+
+.suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid #212121;
+  background: #0b0b0b;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 21px;
+  color: #c2c2c2;
+  font-size: 12px;
+}
+
+.suggestion .icon {
+  width: 17px;
+  height: 17px;
+}
+
+/* ==========================================
+   COMPOSER
+========================================== */
+
+.bottom {
+  flex-shrink: 0;
+  z-index: 5;
+  padding:
+    9px
+    max(12px,env(safe-area-inset-right))
+    max(10px,var(--safe-bottom))
+    max(12px,env(safe-area-inset-left));
+  background: linear-gradient(transparent,#000 35%);
+}
+
+.composer {
+  width: min(100%,840px);
+  margin: 0 auto;
+  position: relative;
+  border-radius: 29px;
+  padding: 0 11px 11px;
+  background:
+    linear-gradient(150deg,
+      rgba(255,255,255,.102),
+      rgba(255,255,255,.055));
+  border: 1px solid rgba(255,255,255,.135);
+  box-shadow:
+    inset 0 1px 0 #ffffff08,
+    0 10px 40px #000;
+  overflow: hidden;
+  transition: border-color .3s,box-shadow .3s;
+}
+
+.composer:focus-within {
+  border-color: rgba(255,255,255,.23);
+  box-shadow:
+    0 0 40px #ffffff06,
+    inset 0 1px 0 #ffffff0b;
+}
+
+.composer::after {
+  background: radial-gradient(
+    240px circle at var(--x) var(--y),
+    #ffffff17,
+    transparent 82%
+  );
+}
+
+.handle {
+  height: 21px;
+  display: grid;
+  place-items: center;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+}
+
+.handle::before {
+  content: "";
+  width: 35px;
+  height: 4px;
+  border-radius: 5px;
+  background: #454545;
+  transition: width .2s,background .2s;
+}
+
+.handle:active::before {
+  width: 56px;
+  background: #999;
+}
+
+#message {
+  display: block;
+  width: 100%;
+  height: 42px;
+  min-height: 42px;
+  max-height: 35dvh;
+  padding: 1px 8px 7px;
+  border: none;
+  background: transparent;
+  resize: none;
+  color: #fff;
+  line-height: 1.5;
+  font-size: 17px;
+  caret-color: white;
+  position: relative;
+  z-index: 1;
+}
+
+#message::placeholder {
+  color: #777;
+  opacity: 1;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  z-index: 1;
+}
+
+.tool {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #eee;
+}
+
+.tool.dark {
+  border: 1px solid #ffffff16;
+  background: #ffffff08;
+}
+
+.think-group {
+  height: 42px;
+  display: flex;
+  align-items: center;
+  border-radius: 22px;
+  border: 1px solid #ffffff13;
+  background: #ffffff05;
+  flex-shrink: 0;
+  transition: .25s;
+}
+
+.think-group.enabled {
+  background: #ffffff10;
+  border-color: #ffffff28;
+}
+
+.think-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px 0 12px;
+  height: 100%;
+  border-radius: 22px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #8d8d8d;
+}
+
+.think-group.enabled .think-toggle {
+  color: #fff;
+}
+
+.think-toggle .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.think-level {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 100%;
+  gap: 2px;
+  border-radius: 0 23px 23px 0;
+}
+
+.level-bar {
+  width: 3px;
+  border-radius: 4px;
+  background: #ffffff30;
+}
+
+.level-bar.active {
+  background: #ececec;
+}
+
+#send {
+  margin-left: auto;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+#send .icon {
+  width: 24px;
+  height: 24px;
+}
+
+#send.idle {
+  background: #292929;
+  border: 1px solid #ffffff0e;
+  color: #888;
+  box-shadow: none;
+}
+
+.bottom-caption {
+  text-align: center;
+  color: #505050;
+  font-size: 10px;
+  margin: 9px 0 0;
+  letter-spacing: .3px;
+}
+
+#attachments {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 0 4px 9px;
+  position: relative;
+  z-index: 1;
+}
+
+#attachments:empty {
+  display: none;
+}
+
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  height: 53px;
+  padding: 5px 8px;
+  max-width: 215px;
+  border-radius: 15px;
+  background: #242424;
+  border: 1px solid #333;
+}
+
+.attachment img {
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 11px;
+}
+
+.attachment span {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attachment button {
+  width: 26px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+}
+
+.attachment button .icon {
+  width: 16px;
+}
+
+/* ==========================================
+   CHAT
+========================================== */
+
+#messages {
+  width: min(100%,810px);
+  margin: auto;
+  padding: 10px 20px 25px;
+}
+
+#messages:empty {
+  display: none;
+}
+
+.message-row {
+  margin: 0 0 28px;
+  animation: appear .36s var(--ease);
+  overflow-wrap: anywhere;
+}
+
+.user-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.user-bubble {
+  background: #1b1b1b;
+  border: 1px solid #ffffff0b;
+  border-radius: 24px 24px 7px 24px;
+  max-width: 86%;
+  padding: 13px 17px;
+  white-space: pre-wrap;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.user-bubble img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 15px;
+  display: block;
+  margin: 8px 0;
+}
+
+.user-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 13px;
+  color: #aaa;
+}
+
+.assistant-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #999;
+  font-weight: 500;
+  margin-bottom: 13px;
+}
+
+.assistant-label .icon {
+  width: 22px;
+  height: 22px;
+  color: white;
+}
+
+.assistant-text {
+  white-space: pre-wrap;
+  line-height: 1.68;
+  font-size: 16px;
+  color: #ededed;
+}
+
+.think-box {
+  padding: 12px 14px;
+  margin-bottom: 15px;
+  border: 1px solid #242424;
+  background: #0c0c0c;
+  border-radius: 17px;
+}
+
+.think-box summary {
+  cursor: pointer;
+  list-style: none;
+  font-size: 13px;
+  color: #bcbcbc;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.think-box summary::-webkit-details-marker {
+  display: none;
+}
+
+.think-box summary .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.think-content {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #888;
+  padding: 10px 0 0 26px;
+  white-space: pre-wrap;
+}
+
+.thinking {
+  animation: pulse 1.5s infinite;
+}
+
+.msg-actions {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-top: 10px;
+}
+
+.msg-actions button {
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #777;
+}
+
+.msg-actions .icon {
+  width: 19px;
+  height: 19px;
+}
+
+.result-card {
+  margin: 17px 0 5px;
+  border-radius: 21px;
+  border: 1px solid #282828;
+  background: #0e0e0e;
+  overflow: hidden;
+}
+
+.result-card img {
+  width: 100%;
+  display: block;
+  max-height: 520px;
+  object-fit: contain;
+}
+
+.result-card iframe {
+  width: 100%;
+  height: 345px;
+  border: 0;
+  display: block;
+  background: #080808;
+}
+
+.result-info {
+  padding: 14px;
+  gap: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.result-title {
+  font-size: 14px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.result-type {
+  margin-top: 5px;
+  font-size: 11px;
+  color: #777;
+}
+
+.download {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 14px;
+  border: 1px solid #ffffff13;
+  background: #ffffff0b;
+  font-size: 12px;
+}
+
+.download .icon {
+  width: 19px;
+  height: 19px;
+}
+
+/* ==========================================
+   BOTTOM SHEETS / SIDEBAR
+========================================== */
+
+dialog {
+  position: fixed;
+  inset: auto 0 0;
+  width: min(100%,520px);
+  max-width: 100%;
+  max-height: min(88dvh,var(--vh));
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid #292929;
+  border-bottom: 0;
+  border-radius: 31px 31px 0 0;
+  background: #101010;
+  color: #fff;
+  overflow: hidden;
+  box-shadow: 0 -18px 80px #0008;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sheetIn .38s var(--ease);
+}
+
+dialog::backdrop {
+  background: rgba(0,0,0,.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fade .25s;
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(80px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sideIn {
+  from {transform: translateX(-100%)}
+  to {transform: none}
+}
+
+dialog.sidebar {
+  inset: 0 auto 0 0;
+  width: min(86vw,350px);
+  height: var(--vh);
+  max-height: var(--vh);
+  margin: 0;
+  border: 0;
+  border-right: 1px solid #252525;
+  border-radius: 0 28px 28px 0;
+  animation: sideIn .38s var(--ease);
+}
+
+.sheet-grip {
+  flex-shrink: 0;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+.sheet-grip::before {
+  content: "";
+  width: 38px;
+  height: 4px;
+  background: #3a3a3a;
+  border-radius: 9px;
+}
+
+.sidebar .sheet-grip {
+  display: none;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 0 20px 16px;
+}
+
+.sidebar .sheet-head {
+  padding: calc(var(--safe-top) + 17px) 19px 20px;
+}
+
+.sheet-head h2 {
+  font-size: 21px;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -.5px;
+}
+
+.close-btn {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #242424;
+}
+
+.close-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.sheet-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 17px max(23px,var(--safe-bottom));
+}
+
+.sheet-body > p {
+  margin: 0 3px 17px;
+  color: #8a8a8a;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.item {
+  border: 1px solid #ffffff08;
+  background: #191919;
+  width: 100%;
+  min-height: 62px;
+  border-radius: 18px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  text-align: left;
+}
+
+.item.active {
+  background: #252525;
+  border-color: #414141;
+}
+
+.item strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.item small {
+  display: block;
+  color: #898989;
+  font-size: 11px;
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.item .icon {
+  width: 23px;
+  height: 23px;
+}
+
+.code-number {
+  font-size: 19px;
+  font-weight: 550;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+  min-width: 65px;
+}
+
+.section-label {
+  margin: 24px 4px 10px;
+  font-size: 11px;
+  color: #777;
+  font-weight: 550;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.section-label:first-child {
+  margin-top: 3px;
+}
+
+.field {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  font-size: 16px;
+}
+
+.field:focus {
+  border-color: #666;
+}
+
+textarea.field {
+  resize: vertical;
+  min-height: 105px;
+  line-height: 1.55;
+}
+
+select.field {
+  appearance: auto;
+}
+
+.search {
+  margin-bottom: 13px;
+}
+
+.side-layout {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.side-profile {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  padding: 15px 12px;
+  background: #171717;
+  border: 1px solid #252525;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.profile-logo {
+  background: #222;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+
+.side-profile strong {
+  font-size: 14px;
+  font-weight: 550;
+}
+
+.side-profile small {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.sidebar-link {
+  width: 100%;
+  min-height: 51px;
+  padding: 0 11px;
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-align: left;
+  border-radius: 15px;
+  font-size: 15px;
+}
+
+.history {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.history-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 10px;
+  text-align: left;
+  border-radius: 14px;
+  flex: 1;
+  min-width: 0;
+  color: #b5b5b5;
+  font-size: 14px;
+}
+
+.history-main.active {
+  background: #212121;
+  color: #fff;
+}
+
+.history-main span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.history-main .icon {
+  width: 19px;
+}
+
+.history-delete {
+  width: 37px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: #777;
+}
+
+.history-delete .icon {
+  width: 17px;
+}
+
+.options-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 9px;
+}
+
+.option {
+  min-height: 99px;
+  background: #1b1b1b;
+  border: 1px solid #2b2b2b;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 15px 17px;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.option .icon {
+  width: 27px;
+  height: 27px;
+}
+
+.option small {
+  font-size: 11px;
+  color: #858585;
+}
+
+.toggle-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+  min-height: 58px;
+  padding: 10px 3px;
+  font-size: 14px;
+}
+
+.switch {
+  appearance: none;
+  width: 47px;
+  height: 28px;
+  background: #303030;
+  border-radius: 30px;
+  position: relative;
+  transition: .2s;
+  margin: 0;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  top: 3px;
+  left: 3px;
+  border-radius: 50%;
+  background: #aaa;
+  transition: .23s var(--ease);
+}
+
+.switch:checked {
+  background: #eee;
+}
+
+.switch:checked::before {
+  background: #111;
+  transform: translateX(19px);
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: #eee;
+}
+
+.settings-card {
+  padding: 13px 15px;
+  background: #191919;
+  border: 1px solid #252525;
+  border-radius: 19px;
+  margin-top: 10px;
+}
+
+.net-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: #090909;
+  border: 1px solid #292929;
+  color: #aaa;
+  padding: 14px;
+  border-radius: 15px;
+  max-height: 250px;
+  overflow-y: auto;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.library-preview {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+#toast {
+  position: fixed;
+  z-index: 100;
+  bottom: calc(var(--safe-bottom) + 24px);
+  left: 50%;
+  max-width: 88vw;
+  width: max-content;
+  text-align: center;
+  transform: translate(-50%,15px);
+  border-radius: 22px;
+  border: 1px solid #333;
+  padding: 13px 19px;
+  background: #232323;
+  color: #eee;
+  font-size: 13px;
+  pointer-events: none;
+  opacity: 0;
+  transition: .28s var(--ease);
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%,0);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (min-width:760px) {
+  .topbar {
+    padding-left: 26px;
+    padding-right: 26px;
+    padding-top: 21px;
+  }
+
+  .bottom {
+    padding-bottom: 19px;
+  }
+
+  .composer {
+    padding: 0 14px 13px;
+  }
+
+  #message {
+    height: 49px;
+  }
+
+  .orb-wrap {
+    width: 265px;
+  }
+
+  dialog:not(.sidebar) {
+    inset: 0;
+    margin: auto;
+    border-radius: 29px;
+    border-bottom: 1px solid #292929;
+    height: fit-content;
+    max-height: 84dvh;
+  }
+
+  .sheet-grip {
+    height: 25px;
+  }
+
+  .sheet-grip::before {
+    opacity: 0;
+  }
+
+  .sheet-body {
+    padding: 0 22px 23px;
+  }
+
+  .lock-content {
+    width: 370px;
+  }
+}
+
+@media (max-width:370px) {
+  .topbar {
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 6px;
+  }
+
+  .round {
+    width: 43px;
+    height: 43px;
+  }
+
+  .model-button {
+    height: 43px;
+    padding: 0 11px;
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .bottom {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .composer {
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: 25px;
+  }
+
+  .toolbar {
+    gap: 3px;
+  }
+
+  .tool {
+    width: 38px;
+    height: 40px;
+  }
+
+  .think-group {
+    height: 39px;
+  }
+
+  .think-toggle {
+    padding-left: 8px;
+    padding-right: 5px;
+    gap: 4px;
+    font-size: 12px;
+  }
+
+  .think-level {
+    width: 30px;
+  }
+
+  #send {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pin-cells {
+    gap: 8px;
+  }
+
+  .pin-cell {
+    border-radius: 16px;
+  }
+
+  #messages {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}
+
+@media (max-width:325px) {
+  #micButton {
+    display: none;
+  }
+
+  .model-button > .icon:first-child {
+    display: none;
+  }
+
+  .lock-content {
+    padding: 20px 0;
+  }
+}
+
+@media (max-height:680px) {
+  .brand {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 15px;
+  }
+
+  .brand svg {
+    width: 67px;
+    height: 67px;
+  }
+
+  .lock-description {
+    margin-bottom: 22px;
+  }
+
+  .lock-content {
+    padding: 15px 0;
+  }
+
+  .orb-wrap {
+    width: min(49vw,177px);
+  }
+
+  #hero {
+    padding: 15px;
+  }
+
+  #suggestions {
+    margin-top: 17px;
+  }
+
+  .hero-description {
+    margin-top: 8px;
+  }
+}
+
+body.keyboard .bottom {
+  padding-bottom: 7px;
+}
+
+body.keyboard .bottom-caption {
+  display: none;
+}
+
+body.keyboard #hero .orb-wrap {
+  width: 120px;
+}
+
+body.keyboard #suggestions {
+  display: none;
+}
+
+body.keyboard .lock-top,
+body.keyboard .lock-footer {
+  display: none;
+}
+
+body.keyboard .lock-content {
+  padding: 12px 0;
+}
+
+body.keyboard .brand {
+  width: 45px;
+  height: 45px;
+  margin-bottom: 10px;
+}
+
+body.keyboard .brand svg {
+  width: 45px;
+  height: 45px;
+}
+
+body.keyboard .lock-description {
+  margin: 7px 0 17px;
+}
+
+body.keyboard .wordmark {
+  font-size: 23px;
+}
+
+body.minimal #hero {
+  visibility: hidden;
+}
+
+body.minimal .bottom-caption {
+  display: none;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ACCESS -->
+
+<section id="lock">
+
+  <div class="lock-top between">
+    <div class="version">
+      <span class="dot"></span>
+      ASTRA SYSTEM
+    </div>
+
+    <span class="eyebrow">V.2.0</span>
+  </div>
+
+  <div class="lock-content">
+
+    <div class="brand" data-icon="logo"></div>
+
+    <h1 class="wordmark">ASTRA</h1>
+
+    <p class="lock-description">
+      Введите код доступа
+    </p>
+
+    <form id="loginForm">
+
+      <div class="pin-wrap" id="pinWrap">
+
+        <div class="pin-cells" aria-hidden="true">
+          <div class="pin-cell empty current"></div>
+          <div class="pin-cell empty"></div>
+          <div class="pin-cell empty"></div>
+          <div class="pin-cell empty"></div>
+        </div>
+
+        <input
+          id="pin"
+          type="text"
+          maxlength="4"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          pattern="[0-9]{4}"
+          aria-label="Четырёхзначный код доступа"
+        >
+
+      </div>
+
+      <div id="pinError" role="alert"></div>
+
+      <button
+        type="submit"
+        class="wide primary"
+        id="loginButton"
+        disabled
+      >
+        Продолжить
+        <span data-icon="forward"></span>
+      </button>
+
+    </form>
+
+    <button class="codes-link" id="showCodes">
+      <span data-icon="key"></span>
+      Демо-коды доступа
+    </button>
+
+  </div>
+
+  <div class="lock-footer">
+    BLACK EDITION · DEMO
+  </div>
+
+</section>
+
+<!-- APPLICATION -->
+
+<section id="app" hidden>
+
+  <header class="topbar">
+
+    <button class="round glass" id="menuButton"
+            aria-label="Открыть меню">
+      <span data-icon="menu"></span>
+    </button>
+
+    <button class="model-button glass" id="modelButton">
+      <span data-icon="logo"></span>
+      <span id="modelName">Astra Ultra</span>
+      <span data-icon="down"></span>
+    </button>
+
+    <button class="round glass" id="newButton"
+            aria-label="Новый чат">
+      <span data-icon="new"></span>
+    </button>
+
+  </header>
+
+  <main id="chatArea">
+
+    <section id="hero">
+
+      <div class="orb-wrap">
+        <canvas id="orb" aria-label="Интерактивное ядро ASTRA"></canvas>
+      </div>
+
+      <h2 class="hero-title" id="heroTitle">
+        С чего начнём?
+      </h2>
+
+      <p class="hero-description">
+        Идеи, код и творчество.
+      </p>
+
+      <div id="suggestions">
+
+        <button class="suggestion" data-prompt="Создай арт: космическая сингулярность">
+          <span data-icon="image"></span>
+          Создать арт
+        </button>
+
+        <button class="suggestion" data-prompt="Создай интерактивный таймер">
+          <span data-icon="code"></span>
+          Интерактив
+        </button>
+
+        <button class="suggestion" data-prompt="Сделай файл .md с планом проекта">
+          <span data-icon="file"></span>
+          Создать файл
+        </button>
+
+      </div>
+
+    </section>
+
+    <div id="messages"></div>
+
+  </main>
+
+  <footer class="bottom">
+
+    <div class="composer glass light" id="composer">
+
+      <div class="handle" id="handle"
+           aria-label="Изменить высоту поля"></div>
+
+      <div id="attachments"></div>
+
+      <textarea
+        id="message"
+        rows="1"
+        placeholder="Сообщение"
+        aria-label="Сообщение"
+      ></textarea>
+
+      <div class="toolbar">
+
+        <button class="tool dark" id="plusButton"
+                aria-label="Добавить">
+          <span data-icon="plus"></span>
+        </button>
+
+        <div id="thinkGroup" class="think-group enabled">
+
+          <button id="thinkToggle" class="think-toggle"
+                  aria-pressed="true">
+            <span data-icon="brain"></span>
+            Think
+          </button>
+
+          <button id="thinkLevel" class="think-level"
+                  aria-label="Уровень Think"></button>
+
+        </div>
+
+        <button class="tool" id="webButton"
+                aria-label="Интернет">
+          <span data-icon="globe"></span>
+        </button>
+
+        <button class="tool" id="micButton"
+                aria-label="Голосовой ввод">
+          <span data-icon="mic"></span>
+        </button>
+
+        <button class="blue" id="send" aria-label="Отправить">
+          <span data-icon="send"></span>
+        </button>
+
+      </div>
+
+    </div>
+
+    <div class="bottom-caption" id="caption">
+      ASTRA 2.0 · DEMO
+    </div>
+
+  </footer>
+
+</section>
+
+<!-- UNIVERSAL SHEET -->
+
+<dialog id="sheet">
+
+  <div class="sheet-grip" id="sheetGrip"></div>
+
+  <div class="sheet-head">
+    <h2 id="sheetTitle">Меню</h2>
+    <button class="close-btn" id="closeSheet"
+            aria-label="Закрыть">
+      <span data-icon="close"></span>
+    </button>
+  </div>
+
+  <div class="sheet-body" id="sheetBody"></div>
+
+</dialog>
+
+<!-- FILE INPUTS -->
+
+<input type="file" id="photoInput" accept="image/*" multiple hidden>
+<input type="file" id="fileInput" multiple hidden>
+<input type="file" id="cameraInput" accept="image/*"
+       capture="environment" hidden>
+
+<div id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+/* ==========================================
+   UTILS
+========================================== */
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const wait = ms => new Promise(r => setTimeout(r,ms));
+
+const uid = () =>
+  Date.now().toString(36) + Math.random().toString(36).slice(2,9);
+
+const esc = value => String(value ?? "").replace(
+  /[&<>"']/g,
+  c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]
+);
+
+const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
+
+function read(key,fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function save(key,value) {
+  try {
+    localStorage.setItem(key,JSON.stringify(value));
+  } catch {}
+}
+
+let toastTimer;
+
+function toast(text) {
+  const el = $("#toast");
+
+  if ($("#sheet").open) {
+    $("#sheet").appendChild(el);
+  } else {
+    document.body.appendChild(el);
+  }
+
+  el.textContent = text;
+  el.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  },2300);
+}
+
+function haptic(duration=9) {
+  if (settings.vibration && navigator.vibrate) {
+    navigator.vibrate(duration);
+  }
+}
+
+/* ==========================================
+   ICON ENGINE
+   CUSTOM VECTOR GEOMETRY
+========================================== */
+
+function icon(name,size=23) {
+
+  const p = (d,o=1,w=1.75) =>
+    `<path d="${d}" opacity="${o}"
+      stroke-width="${w}"/>`;
+
+  const c = (x,y,r,o=1,fill=false) =>
+    `<circle cx="${x}" cy="${y}" r="${r}"
+      opacity="${o}" ${fill?'fill="currentColor" stroke="none"':""}/>`;
+
+  const rect = (x,y,w,h,r=2,o=1) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}"
+      rx="${r}" opacity="${o}"/>`;
+
+  const repeat = (count,fn) =>
+    Array.from({length:count},(_,i)=>fn(i)).join("");
+
+  const rotate = (angle,content) =>
+    `<g transform="rotate(${angle} 16 16)">${content}</g>`;
+
+  const icons = {
+
+    logo: () =>
+      repeat(12,i => rotate(i*30,
+        `<path
+          d="M16 1.5C20.8 3 24.2 7.2 22.6 11.9
+          C21.5 15.4 18.1 16.8 16 16
+          C19.7 13.4 19.5 7.5 16 1.5Z"
+          fill="currentColor" stroke="none"
+          opacity="${.38+i*.05}"/>`
+      )) + c(16,16,2.4,.75),
+
+    menu: () =>
+      p("M4 8H17")+
+      p("M21 8H27",.65)+
+      p("M4 16H10",.65)+
+      p("M14 16H27")+
+      p("M4 24H20")+
+      p("M24 24H27",.65)+
+      c(4,8,.85,1,true)+
+      c(27,8,.85,1,true)+
+      c(4,16,.85,1,true)+
+      c(27,16,.85,1,true)+
+      c(4,24,.85,1,true)+
+      c(27,24,.85,1,true),
+
+    plus: () =>
+      p("M16 5V27",1,2.1)+
+      p("M5 16H27",1,2.1)+
+      repeat(8,i=>rotate(i*45,
+        p("M16 1.8V3.3",.38,1.25)
+      )),
+
+    new: () =>
+      p("M18 5H9Q5 5 5 9V23Q5 27 9 27H23Q27 27 27 23V15")+
+      p("M13 19L14 14L24 4Q26 2 28 4Q30 6 28 8L18 18Z")+
+      p("M22 6L26 10",.8)+
+      p("M14 14L18 18",.65)+
+      p("M10 22H17",.45)+
+      c(5,10,.8,1,true)+
+      c(9,5,.8,1,true)+
+      c(27,22,.8,1,true)+
+      c(22,27,.8,1,true)+
+      c(13,19,.8,1,true),
+
+    send: () =>
+      p("M16 26V6",1,2.5)+
+      p("M7 15L16 6L25 15",1,2.5)+
+      p("M10 19L16 13L22 19",.32,1.3)+
+      p("M11 24V22",.45,1.3)+
+      p("M21 24V22",.45,1.3)+
+      c(16,6,1.2,1,true)+
+      c(7,15,1.1,1,true)+
+      c(25,15,1.1,1,true)+
+      c(16,26,1.1,1,true)+
+      c(16,13,.8,.6,true),
+
+    brain: () =>
+      p("M16 6C13 1 7 4 8 9C3 9 2 15 5 18C2 23 8 27 12 25Q16 30 16 24Z")+
+      p("M16 6C19 1 25 4 24 9C29 9 30 15 27 18C30 23 24 27 20 25Q16 30 16 24Z")+
+      p("M8 9L12 12V16",.7)+
+      p("M24 9L20 12V16",.7)+
+      p("M5 18L10 19L12 22",.7)+
+      p("M27 18L22 19L20 22",.7)+
+      c(12,12,1.3,1,true)+
+      c(20,12,1.3,1,true)+
+      c(10,19,1.3,1,true)+
+      c(22,19,1.3,1,true)+
+      c(16,6,1.1,1,true),
+
+    globe: () =>
+      c(16,16,12.5)+
+      `<ellipse cx="16" cy="16" rx="5.5" ry="12.5" opacity=".75"/>`+
+      p("M4 16H28",.8)+
+      p("M7 8Q16 13 25 8",.65,1.3)+
+      p("M7 24Q16 19 25 24",.65,1.3)+
+      c(16,3.5,1.1,1,true)+
+      c(16,28.5,1.1,1,true)+
+      c(3.5,16,1.1,1,true)+
+      c(28.5,16,1.1,1,true)+
+      c(10.5,16,.8,1,true)+
+      c(21.5,16,.8,1,true),
+
+    mic: () =>
+      rect(11,3,10,17,5)+
+      p("M7 15Q7 24 16 24Q25 24 25 15")+
+      p("M16 24V29")+
+      p("M11 29H21")+
+      p("M14 8H18",.5,1.2)+
+      p("M14 11H18",.5,1.2)+
+      p("M14 14H18",.5,1.2)+
+      c(7,15,.9,1,true)+
+      c(25,15,.9,1,true)+
+      c(16,24,.9,1,true),
+
+    image: () =>
+      rect(3.5,5,25,22,5)+
+      c(21,11,2.5)+
+      p("M5 23L12 15L18 22L22 18L27 24")+
+      p("M12 15L15 18",.65)+
+      p("M8 9H12",.45,1.3)+
+      p("M8 12H10",.45,1.3)+
+      c(12,15,.9,1,true)+
+      c(18,22,.9,1,true)+
+      c(22,18,.9,1,true)+
+      c(5,23,.9,1,true),
+
+    file: () =>
+      p("M8 3H19L26 10V26Q26 29 23 29H8Q5 29 5 26V6Q5 3 8 3Z")+
+      p("M19 3V10H26")+
+      p("M10 15H21")+
+      p("M10 19H21",.7)+
+      p("M10 23H17",.45)+
+      c(10,15,.8,1,true)+
+      c(10,19,.8,1,true)+
+      c(10,23,.8,1,true)+
+      c(19,3,.8,1,true)+
+      c(26,10,.8,1,true),
+
+    camera: () =>
+      rect(3,8,26,20,5)+
+      p("M10 8L12 4H20L22 8")+
+      c(16,18,6)+
+      c(16,18,3.7,.5)+
+      c(24,12,1,1,true)+
+      p("M6 13H8",.6)+
+      p("M6 24H9",.6)+
+      p("M23 24H26",.6)+
+      c(14,16,.7,.9,true)+
+      c(16,18,.65,.9,true),
+
+    library: () =>
+      rect(4,5,5,22,1.5)+
+      rect(12,4,5,23,1.5)+
+      `<g transform="rotate(-11 23 16)">
+        ${rect(21,5,5,22,1.5)}
+        ${p("M21 10H26",.7)}
+        ${p("M21 23H26",.7)}
+      </g>`+
+      p("M4 10H9",.7)+
+      p("M12 9H17",.7)+
+      p("M4 23H9",.7)+
+      p("M12 23H17",.7)+
+      p("M3 29H29",.35,1.2),
+
+    settings: () =>
+      repeat(8,i=>rotate(45*i,
+        p("M16 2V6",1,2.8)
+      ))+
+      c(16,16,10)+
+      c(16,16,4)+
+      c(16,16,1,.5,true),
+
+    code: () =>
+      p("M11 8L3 16L11 24")+
+      p("M21 8L29 16L21 24")+
+      p("M19 4L13 28",.85)+
+      p("M8 15L7 16L8 17",.35,1.2)+
+      p("M24 15L25 16L24 17",.35,1.2)+
+      c(3,16,.8,1,true)+
+      c(29,16,.8,1,true)+
+      c(11,8,.8,1,true)+
+      c(21,24,.8,1,true)+
+      c(19,4,.8,1,true),
+
+    key: () =>
+      c(11,12,7.5)+
+      c(9,10,2.1,.7)+
+      p("M16 17L27 28")+
+      p("M21 22L24 19")+
+      p("M24 25L27 22")+
+      p("M18 19L20 17",.5)+
+      c(27,28,.9,1,true)+
+      c(24,19,.9,1,true)+
+      c(27,22,.9,1,true)+
+      c(16,17,.9,1,true),
+
+    close: () =>
+      p("M8 8L24 24",1,2)+
+      p("M24 8L8 24",1,2)+
+      repeat(8,i=>rotate(i*45,
+        c(16,3,.7,.4,true)
+      )),
+
+    copy: () =>
+      rect(10,10,17,18,4)+
+      p("M21 7V6Q21 3 18 3H7Q4 3 4 6V18Q4 21 7 21")+
+      p("M14 16H23",.55)+
+      p("M14 20H21",.55)+
+      p("M14 24H18",.55),
+
+    download: () =>
+      p("M16 3V21")+
+      p("M9 14L16 21L23 14")+
+      p("M5 21V25Q5 28 8 28H24Q27 28 27 25V21")+
+      p("M11 24H21",.4,1.3)+
+      c(16,3,.9,1,true)+
+      c(16,21,.9,1,true)+
+      c(9,14,.9,1,true)+
+      c(23,14,.9,1,true)+
+      c(5,21,.9,1,true)+
+      c(27,21,.9,1,true),
+
+    chat: () =>
+      p("M7 5H25Q29 5 29 9V20Q29 24 25 24H14L7 29V24Q3 24 3 20V9Q3 5 7 5Z")+
+      c(10,15,1.4,1,true)+
+      c(16,15,1.4,1,true)+
+      c(22,15,1.4,1,true),
+
+    down: () =>
+      p("M7 12L16 21L25 12",1,2.2)+
+      p("M11 9L16 14L21 9",.3,1.4),
+
+    forward: () =>
+      p("M4 16H27",1,2)+
+      p("M18 7L27 16L18 25",1,2)+
+      p("M14 11L19 16L14 21",.35,1.4),
+
+    check: () =>
+      c(16,16,12,.4)+
+      p("M9 16L14 21L23 11",1,2.3),
+
+    stop: () =>
+      `<rect x="8" y="8" width="16" height="16"
+      rx="4" fill="currentColor" stroke="none"/>`,
+
+    trash: () =>
+      p("M5 8H27")+
+      p("M8 8L10 27H22L24 8")+
+      p("M12 8V4H20V8")+
+      p("M13 13L14 22",.7)+
+      p("M19 13L18 22",.7),
+
+    refresh: () =>
+      p("M27 14A11 11 0 1 0 25 23")+
+      p("M27 6V14H19")+
+      p("M5 18H9",.4),
+
+    logout: () =>
+      p("M15 4H8Q5 4 5 7V25Q5 28 8 28H15")+
+      p("M12 16H28")+
+      p("M21 9L28 16L21 23"),
+
+    spark: () =>
+      p("M16 3Q16 16 29 16Q16 16 16 29Q16 16 3 16Q16 16 16 3Z")+
+      p("M25 3V9M22 6H28",.6)+
+      c(7,25,1.2,.7,true)
+  };
+
+  const geometry = (icons[name] || icons.spark)();
+
+  return `<svg class="icon" width="${size}" height="${size}"
+    viewBox="0 0 32 32" fill="none"
+    stroke="currentColor" stroke-width="1.75"
+    stroke-linecap="round" stroke-linejoin="round"
+    aria-hidden="true">${geometry}</svg>`;
+}
+
+$$("[data-icon]").forEach(el => {
+  el.innerHTML = icon(el.dataset.icon);
+});
+
+/* ==========================================
+   DATA / SETTINGS
+========================================== */
+
+const plans = [
+  ["4827","Пробный",20,1],
+  ["9316","Start",120,7],
+  ["1829","Start Plus",300,30],
+  ["7421","Pro",1500,30],
+  ["3750","Pro Max",5000,30],
+  ["8863","Team",15000,30],
+  ["2596","Business",50000,30],
+  ["6185","Ultra",200000,30],
+  ["3024","Unlimited",null,30],
+  ["4897","Eternal",null,null]
+];
+
+const models = [
+  {
+    group:"ASTRA",
+    items:[
+      ["Astra Ultra","Универсальный режим"],
+      ["Astra Flash","Быстрые ответы"],
+      ["Astra Creative","Творческие задачи"],
+      ["Astra Deep","Сложные задачи"]
+    ]
+  },
+  {
+    group:"OpenAI / Codex",
+    items:[
+      ["GPT-5","Универсальная модель"],
+      ["GPT-5 mini","Компактная модель"],
+      ["Codex","Программирование"],
+      ["o3","Аналитические задачи"]
+    ]
+  },
+  {
+    group:"Claude",
+    items:[
+      ["Claude Opus","Сложные задачи"],
+      ["Claude Sonnet","Текст и программирование"],
+      ["Claude Haiku","Быстрые ответы"]
+    ]
+  },
+  {
+    group:"Другие",
+    items:[
+      ["Gemini Pro","Мультимодальность"],
+      ["Gemini Flash","Быстрые ответы"],
+      ["DeepSeek R1","Анализ"],
+      ["DeepSeek V3","Универсальный режим"],
+      ["Grok","Диалог"],
+      ["Llama","Открытые модели"],
+      ["Qwen","Языковые задачи"]
+    ]
+  }
+];
+
+const defaults = {
+  name:"Astra",
+  model:"Astra Ultra",
+  think:true,
+  level:2,
+  personality:"Дружелюбный",
+  creativity:65,
+  verbosity:50,
+  instructions:"",
+  vibration:true,
+  particles:true,
+  minimal:false
+};
+
+let settings = {
+  ...defaults,
+  ...read("astra2-settings",{})
+};
+
+let plan = null;
+let account = null;
+let chats = [];
+let current = null;
+let attachments = [];
+let busy = false;
+let generation = 0;
+let apiModelsReady = false;
+let requestController = null;
+let manualHeight = 42;
+
+const levelNames = [
+  "Быстрый",
+  "Стандартный",
+  "Глубокий",
+  "Максимальный"
+];
+
+function saveSettings() {
+  save("astra2-settings",settings);
+}
+
+/* ==========================================
+   INDEXEDDB
+========================================== */
+
+let db = null;
+
+const dbReady = new Promise(resolve => {
+  try {
+    const req = indexedDB.open("ASTRA_BLACK_V2",1);
+
+    req.onupgradeneeded = () => {
+      req.result.createObjectStore("chats",{keyPath:"id"});
+    };
+
+    req.onsuccess = () => {
+      db = req.result;
+      resolve();
+    };
+
+    req.onerror = () => resolve();
+
+    req.onblocked = () => resolve();
+  } catch {
+    resolve();
+  }
+});
+
+async function dbGetAll() {
+  await dbReady;
+
+  if (!db) return [];
+
+  return new Promise(resolve => {
+    try {
+      const req = db.transaction("chats")
+        .objectStore("chats").getAll();
+
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => resolve([]);
+    } catch {
+      resolve([]);
+    }
+  });
+}
+
+function dbWrite(chat) {
+  if (!db || !chat.messages.length) return;
+
+  try {
+    const tx = db.transaction("chats","readwrite");
+
+    tx.objectStore("chats").put(chat);
+
+    tx.onabort = () => {
+      toast("Не удалось сохранить чат в памяти браузера");
+    };
+  } catch {
+    toast("Чат сохранён только до закрытия страницы");
+  }
+}
+
+function dbDelete(id) {
+  if (!db) return;
+
+  try {
+    db.transaction("chats","readwrite")
+      .objectStore("chats").delete(id);
+  } catch {}
+}
+
+function commitChat(chat) {
+  chat.updated = Date.now();
+
+  if (!chats.some(c=>c.id===chat.id)) {
+    chats.unshift(chat);
+  }
+
+  chats.sort((a,b)=>b.updated-a.updated);
+
+  dbWrite(chat);
+}
+
+/* ==========================================
+   MOBILE VIEWPORT
+========================================== */
+
+function updateViewport() {
+  const viewport = window.visualViewport;
+
+  const height = viewport ? viewport.height : innerHeight;
+
+  document.documentElement.style.setProperty(
+    "--vh",Math.round(height)+"px"
+  );
+
+  const inputFocused =
+    ["INPUT","TEXTAREA"].includes(document.activeElement?.tagName);
+
+  const keyboard =
+    inputFocused && (
+      innerHeight-height>100 ||
+      height<screen.height*.7
+    );
+
+  document.body.classList.toggle("keyboard",keyboard);
+}
+
+window.visualViewport?.addEventListener("resize",updateViewport);
+
+window.addEventListener("resize",updateViewport);
+
+document.addEventListener("focusin",() => {
+  setTimeout(updateViewport,100);
+});
+
+document.addEventListener("focusout",() => {
+  setTimeout(updateViewport,200);
+});
+
+updateViewport();
+
+/* ==========================================
+   TOUCH LIGHT ENGINE
+========================================== */
+
+let previousLights = [];
+
+function lightAt(e) {
+
+  const targets = [];
+
+  const button = e.target.closest?.("button");
+  const panel = e.target.closest?.(".light");
+
+  if (button) targets.push(button);
+  if (panel) targets.push(panel);
+
+  previousLights.forEach(el => {
+    if (!targets.includes(el)) el.classList.remove("lit");
+  });
+
+  targets.forEach(el => {
+    const r = el.getBoundingClientRect();
+
+    el.style.setProperty("--x",e.clientX-r.left+"px");
+    el.style.setProperty("--y",e.clientY-r.top+"px");
+
+    el.classList.add("lit");
+  });
+
+  previousLights = targets;
+}
+
+document.addEventListener("pointermove",lightAt,{passive:true});
+
+document.addEventListener("pointerdown",lightAt,{passive:true});
+
+function clearLights() {
+  previousLights.forEach(el=>el.classList.remove("lit"));
+  previousLights = [];
+}
+
+document.addEventListener("pointerup",clearLights);
+document.addEventListener("pointercancel",clearLights);
+
+window.addEventListener("blur",clearLights);
+
+/* ==========================================
+   SHEETS
+========================================== */
+
+const sheet = $("#sheet");
+const sheetBody = $("#sheetBody");
+
+function closePanel() {
+  if (sheet.open) sheet.close();
+}
+
+sheet.addEventListener("close",()=>{
+  document.body.appendChild($("#toast"));
+});
+
+function openPanel(title,html,sidebar=false) {
+
+  sheet.className = sidebar ? "sidebar" : "";
+
+  $("#sheetTitle").textContent = title;
+
+  sheetBody.innerHTML = html;
+
+  sheetBody.scrollTop = 0;
+
+  if (!sheet.open) sheet.showModal();
+
+  sheet.style.transform = "";
+
+  haptic();
+}
+
+$("#closeSheet").onclick = closePanel;
+
+sheet.addEventListener("click",e => {
+  if (e.target !== sheet) return;
+
+  const r = sheet.getBoundingClientRect();
+
+  if (
+    e.clientX < r.left ||
+    e.clientX > r.right ||
+    e.clientY < r.top ||
+    e.clientY > r.bottom
+  ) closePanel();
+});
+
+let sheetStart = null;
+
+$("#sheetGrip").onpointerdown = e => {
+  sheetStart = e.clientY;
+  e.currentTarget.setPointerCapture(e.pointerId);
+};
+
+$("#sheetGrip").onpointermove = e => {
+  if (sheetStart === null) return;
+
+  const delta = Math.max(0,e.clientY-sheetStart);
+
+  sheet.style.transform = `translateY(${delta}px)`;
+};
+
+function finishSheetDrag(e) {
+  if (sheetStart === null) return;
+
+  const delta = e.clientY-sheetStart;
+
+  sheetStart = null;
+  sheet.style.transform = "";
+
+  if (delta>90) closePanel();
+}
+
+$("#sheetGrip").onpointerup = finishSheetDrag;
+$("#sheetGrip").onpointercancel = finishSheetDrag;
+
+/* ==========================================
+   ACCESS
+========================================== */
+
+function planDescription(p) {
+  const limit = p[2]===null
+    ? "Безлимит"
+    : p[2].toLocaleString("ru-RU")+" сообщений";
+
+  return limit+" · "+(p[3] ? p[3]+" дн." : "Навсегда");
+}
+
+function syncPin() {
+  const input = $("#pin");
+
+  input.value = input.value.replace(/\D/g,"").slice(0,4);
+
+  const value = input.value;
+
+  $$(".pin-cell").forEach((cell,i) => {
+    cell.textContent = value[i] || "";
+    cell.classList.toggle("empty",!value[i]);
+    cell.classList.toggle("filled",!!value[i]);
+    cell.classList.toggle("current",i===value.length);
+  });
+
+  $("#loginButton").disabled = value.length!==4;
+
+  $("#pinWrap").classList.remove("error");
+  $("#pinError").textContent = "";
+}
+
+$("#pin").oninput = syncPin;
+
+$("#showCodes").onclick = () => {
+
+  openPanel("Коды доступа",`
+    <p>Выберите тариф для знакомства с интерфейсом.
+    Коды и ограничения работают локально в этом браузере.</p>
+
+    <div class="list">
+      ${plans.map((p,i)=>`
+        <button class="item" data-code="${p[0]}">
+          <span class="code-number">${p[0]}</span>
+
+          <div class="grow">
+            <strong>${p[1]}</strong>
+            <small>${planDescription(p)}</small>
+          </div>
+
+          ${icon(i===9?"spark":"forward")}
+        </button>
+      `).join("")}
+    </div>
+  `);
+
+  $$("[data-code]").forEach(button => {
+    button.onclick = () => {
+      $("#pin").value = button.dataset.code;
+      syncPin();
+      closePanel();
+      haptic();
+    };
+  });
+};
+
+function pinError(text) {
+  $("#pinError").textContent = text;
+
+  $("#pinWrap").classList.remove("error");
+
+  void $("#pinWrap").offsetWidth;
+
+  $("#pinWrap").classList.add("error");
+
+  haptic(40);
+}
+
+function expired() {
+  return plan?.[3] &&
+    Date.now()-account.started >= plan[3]*86400000;
+}
+
+function remaining() {
+  return plan[2]===null
+    ? Infinity
+    : Math.max(0,plan[2]-account.used);
+}
+
+function updateCaption() {
+  if (!plan) return;
+
+  $("#caption").textContent =
+    "ASTRA 2.0 · DEMO · "+plan[1]+
+    (remaining()===Infinity
+      ? " · ∞"
+      : " · "+remaining());
+}
+
+$("#loginForm").onsubmit = async e => {
+
+  e.preventDefault();
+
+  const selected = plans.find(p=>p[0]===$("#pin").value);
+
+  if (!selected) {
+    pinError("Неверный код доступа");
+    return;
+  }
+
+  plan = selected;
+
+  account = read("astra2-account-"+plan[0],{
+    started:Date.now(),
+    used:0
+  });
+
+  if (expired()) {
+    pinError("Срок действия демо-кода закончился");
+    return;
+  }
+
+  save("astra2-account-"+plan[0],account);
+
+  $("#loginButton").disabled = true;
+  $("#pin").blur();
+
+  chats = (await dbGetAll())
+    .filter(c=>c.owner===plan[0])
+    .sort((a,b)=>b.updated-a.updated);
+
+  $("#lock").hidden = true;
+  $("#app").hidden = false;
+
+  applySettings();
+
+  newChat(false);
+
+  await loadTundraModels();
+
+  updateCaption();
+
+  haptic(16);
+
+  $("#loginButton").disabled = false;
+
+  if (!db) {
+    toast("Постоянное хранение недоступно в этом браузере");
+  }
+};
+
+function logout() {
+  cancelGeneration();
+
+  closePanel();
+
+  releaseUrls();
+
+  attachments = [];
+  chats = [];
+  current = null;
+  plan = null;
+  account = null;
+
+  $("#messages").innerHTML = "";
+  $("#pin").value = "";
+  $("#message").value = "";
+
+  syncPin();
+
+  $("#app").hidden = true;
+  $("#lock").hidden = false;
+}
+
+/* ==========================================
+   PARTICLE CORE
+========================================== */
+
+const canvas = $("#orb");
+const ctx = canvas.getContext("2d");
+
+const particles = [];
+
+const reducedMotion =
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const particleCount = innerWidth<500 ? 740 : 1300;
+
+for (let i=0;i<particleCount;i++) {
+
+  const y = 1-(i/(particleCount-1))*2;
+  const radius = Math.sqrt(1-y*y);
+  const angle = i*Math.PI*(3-Math.sqrt(5));
+
+  particles.push({
+    x:Math.cos(angle)*radius,
+    y,
+    z:Math.sin(angle)*radius,
+    phase:Math.random()*Math.PI*2,
+    size:.4+Math.random()*.9
+  });
+}
+
+let rotationX = .2;
+let rotationY = 0;
+let targetX = 0;
+let targetY = 0;
+let orbPressed = false;
+let lastFrame = 0;
+let orbSize = 0;
+
+function resizeOrb() {
+
+  const size = canvas.clientWidth;
+
+  if (!size) return;
+
+  const dpr = Math.min(devicePixelRatio || 1,2);
+
+  orbSize = size;
+
+  canvas.width = Math.round(size*dpr);
+  canvas.height = Math.round(size*dpr);
+
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
+new ResizeObserver(resizeOrb).observe(canvas);
+
+function touchOrb(e) {
+  const r = canvas.getBoundingClientRect();
+
+  targetX = ((e.clientY-r.top)/r.height-.5)*2.5;
+  targetY = ((e.clientX-r.left)/r.width-.5)*2.5;
+}
+
+canvas.onpointerdown = e => {
+  orbPressed = true;
+  canvas.setPointerCapture(e.pointerId);
+  touchOrb(e);
+};
+
+canvas.onpointermove = e => {
+  if (orbPressed || e.pointerType==="mouse") touchOrb(e);
+};
+
+function releaseOrb() {
+  orbPressed = false;
+  targetX = 0;
+  targetY = 0;
+}
+
+canvas.onpointerleave = releaseOrb;
+canvas.onpointerup = releaseOrb;
+canvas.onpointercancel = releaseOrb;
+
+function animateOrb(time) {
+
+  requestAnimationFrame(animateOrb);
+
+  if (
+    document.hidden ||
+    $("#app").hidden ||
+    $("#hero").hidden ||
+    settings.minimal ||
+    !settings.particles ||
+    !orbSize ||
+    time-lastFrame<32
+  ) return;
+
+  if (reducedMotion && lastFrame && !orbPressed) return;
+
+  lastFrame = time;
+
+  const t = reducedMotion ? 0 : time*.001;
+
+  rotationX += (.21+targetX-rotationX)*.055;
+  rotationY += (targetY-rotationY)*.055;
+
+  const ax = rotationX+Math.sin(t*.33)*.15;
+  const ay = rotationY+t*.23;
+
+  const sx = Math.sin(ax);
+  const cx = Math.cos(ax);
+  const sy = Math.sin(ay);
+  const cy = Math.cos(ay);
+
+  const radius = orbSize*.365;
+
+  ctx.clearRect(0,0,orbSize,orbSize);
+
+  const glow = ctx.createRadialGradient(
+    orbSize/2,orbSize/2,0,
+    orbSize/2,orbSize/2,orbSize*.48
+  );
+
+  glow.addColorStop(0,"rgba(255,255,255,.008)");
+  glow.addColorStop(.68,"rgba(255,255,255,.024)");
+  glow.addColorStop(1,"rgba(255,255,255,0)");
+
+  ctx.fillStyle = glow;
+  ctx.fillRect(0,0,orbSize,orbSize);
+
+  for (const v of particles) {
+
+    const x = v.x*cy-v.z*sy;
+    const z = v.x*sy+v.z*cy;
+    const y = v.y*cx-z*sx;
+    const depth = v.y*sx+z*cx;
+
+    const wave =
+      Math.sin(v.y*8+t*1.1)*.045+
+      Math.cos(v.x*6-t*.6)*.035+
+      Math.sin(v.phase+t)*.008;
+
+    const scale = radius*(1+wave+(orbPressed?.09:0));
+    const perspective = 1/(1-depth*.16);
+
+    const px = orbSize/2+x*scale*perspective;
+    const py = orbSize/2+y*scale*perspective;
+
+    const opacity = .12+(depth+1)*.34;
+    const size = v.size*(.75+(depth+1)*.22);
+
+    ctx.beginPath();
+    ctx.arc(px,py,size,0,Math.PI*2);
+
+    ctx.fillStyle =
+      `rgba(238,241,246,${clamp(opacity,.08,.94)})`;
+
+    ctx.fill();
+  }
+}
+
+requestAnimationFrame(animateOrb);
+
+/* ==========================================
+   MODELS
+========================================== */
+
+function showModels() {
+
+  openPanel("Выбор модели",`
+    <p>Модели, доступные через подключённый сервер ASTRA.</p>
+
+    <input id="modelSearch" class="field search"
+      placeholder="Найти модель">
+
+    <div id="modelList"></div>
+  `);
+
+  function render(filter="") {
+
+    let html = "";
+
+    models.forEach(group => {
+
+      const items = group.items.filter(m=>
+        m[0].toLowerCase().includes(filter.toLowerCase())
+      );
+
+      if (!items.length) return;
+
+      html += `<div class="section-label">${esc(group.group)}</div>
+        <div class="list">`;
+
+      items.forEach(([name,description]) => {
+
+        const active = settings.model===name;
+
+        html += `
+          <button class="item ${active?"active":""}"
+            data-model="${esc(name)}">
+
+            ${icon(group.group==="ASTRA"?"logo":"spark")}
+
+            <div class="grow">
+              <strong>${esc(name)}</strong>
+              <small>${esc(description)}</small>
+            </div>
+
+            ${active ? icon("check") :
+              `<span class="muted small">${apiModelsReady ? "API" : "Ожидание API"}</span>`}
+
+          </button>
+        `;
+      });
+
+      html += "</div>";
+    });
+
+    $("#modelList").innerHTML =
+      html || '<p class="muted">Ничего не найдено</p>';
+
+    $$("[data-model]").forEach(b => {
+
+      b.onclick = () => {
+
+        settings.model = b.dataset.model;
+
+        saveSettings();
+        applySettings();
+        closePanel();
+
+        toast(settings.model+" · выбрана");
+      };
+    });
+  }
+
+  render();
+
+  $("#modelSearch").oninput = e => render(e.target.value);
+}
+
+$("#modelButton").onclick = showModels;
+
+/* ==========================================
+   THINK
+========================================== */
+
+function updateThink() {
+
+  $("#thinkGroup").classList.toggle("enabled",settings.think);
+
+  $("#thinkToggle").setAttribute(
+    "aria-pressed",
+    String(settings.think)
+  );
+
+  $("#thinkLevel").innerHTML = [1,2,3,4].map(i=>
+    `<span class="level-bar ${
+      settings.think && i<=settings.level ? "active" : ""
+    }" style="height:${4+i*3}px"></span>`
+  ).join("");
+
+  $("#thinkLevel").title = levelNames[settings.level-1];
+}
+
+$("#thinkToggle").onclick = () => {
+
+  settings.think = !settings.think;
+
+  updateThink();
+  saveSettings();
+  haptic();
+
+  toast(settings.think
+    ? "Think · "+levelNames[settings.level-1]
+    : "Think выключен");
+};
+
+$("#thinkLevel").onclick = () => {
+
+  const descriptions = [
+    "Минимум дополнительных деталей",
+    "Баланс скорости и подробности",
+    "Развёрнутое оформление результата",
+    "Максимум доступных этапов демо"
+  ];
+
+  openPanel("Глубина Think",`
+    <p>Выберите формат отображения этапов работы.
+    В демоверсии уровни не меняют реальную вычислительную мощность.</p>
+
+    <div class="list">
+      ${levelNames.map((name,i)=>`
+        <button class="item ${
+          settings.level===i+1?"active":""
+        }" data-level="${i+1}">
+
+          <div class="flex" style="gap:3px;min-width:30px">
+            ${[1,2,3,4].map(n=>`
+              <div style="
+                height:${6+n*4}px;
+                width:4px;
+                border-radius:6px;
+                background:${n<=i+1?"#fff":"#363636"}
+              "></div>
+            `).join("")}
+          </div>
+
+          <div class="grow">
+            <strong>${name}</strong>
+            <small>${descriptions[i]}</small>
+          </div>
+
+          ${settings.level===i+1?icon("check"):""}
+
+        </button>
+      `).join("")}
+    </div>
+  `);
+
+  $$("[data-level]").forEach(b => {
+    b.onclick = () => {
+
+      settings.level = +b.dataset.level;
+      settings.think = true;
+
+      saveSettings();
+      updateThink();
+      closePanel();
+
+      haptic();
+    };
+  });
+};
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+function showMenu() {
+
+  openPanel("ASTRA",`
+    <div class="side-layout">
+
+      <div class="side-profile">
+
+        <div class="profile-logo">${icon("logo")}</div>
+
+        <div class="grow">
+          <strong>${esc(plan[1])}</strong>
+          <small>${
+            remaining()===Infinity
+              ? "Безлимитный доступ"
+              : remaining()+" сообщений осталось"
+          }</small>
+        </div>
+
+        ${icon("spark")}
+
+      </div>
+
+      <button class="sidebar-link" id="sideNew">
+        ${icon("new")} Новый чат
+      </button>
+
+      <button class="sidebar-link" id="sideLibrary">
+        ${icon("library")} Библиотека
+      </button>
+
+      <button class="sidebar-link" id="sideSettings">
+        ${icon("settings")} Настроить
+      </button>
+
+      <div style="flex:1;min-height:40px"></div>
+
+      <div class="section-label">История чатов</div>
+
+      <div id="historyList">
+
+        ${chats.length ? chats.map(c=>`
+
+          <div class="history">
+
+            <button class="history-main ${
+              c.id===current?.id?"active":""
+            }" data-chat="${c.id}">
+              ${icon("chat")}
+              <span>${esc(c.title)}</span>
+            </button>
+
+            <button class="history-delete"
+              data-delete="${c.id}"
+              aria-label="Удалить чат">
+              ${icon("trash")}
+            </button>
+
+          </div>
+
+        `).join("") : `
+          <div style="padding:10px;color:#666;font-size:13px">
+            Здесь появятся ваши чаты
+          </div>
+        `}
+
+      </div>
+
+      <div style="height:15px"></div>
+
+      <button class="sidebar-link muted" id="sideLogout">
+        ${icon("logout")} Выйти
+      </button>
+
+      <div class="small muted" style="padding:12px">
+        ASTRA 2.0 · Black Edition
+      </div>
+
+    </div>
+  `,true);
+
+  $("#sideNew").onclick = () => newChat();
+
+  $("#sideLibrary").onclick = showLibrary;
+
+  $("#sideSettings").onclick = showSettings;
+
+  $("#sideLogout").onclick = logout;
+
+  $$("[data-chat]").forEach(b => {
+    b.onclick = () => {
+      const chat = chats.find(c=>c.id===b.dataset.chat);
+
+      if (!chat) return;
+
+      cancelGeneration();
+
+      current = chat;
+      resetComposer();
+
+      renderChat();
+      closePanel();
+    };
+  });
+
+  $$("[data-delete]").forEach(b => {
+    b.onclick = () => {
+
+      const id = b.dataset.delete;
+
+      if (!confirm("Удалить этот чат и его файлы?")) return;
+
+      chats = chats.filter(c=>c.id!==id);
+
+      dbDelete(id);
+
+      if (current?.id===id) newChat(false);
+
+      showMenu();
+    };
+  });
+}
+
+$("#menuButton").onclick = showMenu;
+
+/* ==========================================
+   SETTINGS
+========================================== */
+
+function applySettings() {
+  $("#modelName").textContent = settings.model;
+
+  document.body.classList.toggle("minimal",settings.minimal);
+
+  $(".orb-wrap").hidden = !settings.particles;
+
+  updateThink();
+
+  lastFrame = 0;
+
+  requestAnimationFrame(resizeOrb);
+}
+
+function showSettings() {
+
+  const personalities = [
+    "Дружелюбный",
+    "Профессиональный",
+    "Краткий и прямой",
+    "Креативный",
+    "Программист",
+    "Наставник"
+  ];
+
+  openPanel("Настроить",`
+
+    <div class="section-label">Имя ассистента</div>
+
+    <input class="field" id="assistantName" maxlength="35"
+      value="${esc(settings.name)}">
+
+    <div class="section-label">Характер</div>
+
+    <select class="field" id="personality">
+      ${personalities.map(p=>`
+        <option ${settings.personality===p?"selected":""}>
+          ${esc(p)}
+        </option>
+      `).join("")}
+    </select>
+
+    <div class="settings-card">
+
+      <div class="between small">
+        <span>Креативность</span>
+        <span id="creativityValue">${settings.creativity}%</span>
+      </div>
+
+      <input id="creativity" type="range"
+        min="0" max="100" value="${settings.creativity}">
+
+      <div class="between small" style="margin-top:18px">
+        <span>Подробность ответов</span>
+        <span id="verbosityValue">${settings.verbosity}%</span>
+      </div>
+
+      <input id="verbosity" type="range"
+        min="0" max="100" value="${settings.verbosity}">
+
+    </div>
+
+    <div class="section-label">Инструкции ассистенту</div>
+
+    <textarea id="instructions" class="field"
+      maxlength="4000"
+      placeholder="Как ассистент должен отвечать?">${esc(settings.instructions)}</textarea>
+
+    <p style="margin-top:9px">
+      Инструкции сохраняются для будущего подключения модели.
+    </p>
+
+    <div class="section-label">Интерфейс</div>
+
+    <div class="settings-card">
+
+      <label class="toggle-line">
+        Живое ядро
+        <input type="checkbox" class="switch" id="particles"
+          ${settings.particles?"checked":""}>
+      </label>
+
+      <label class="toggle-line">
+        Чистый чёрный экран
+        <input type="checkbox" class="switch" id="minimal"
+          ${settings.minimal?"checked":""}>
+      </label>
+
+      <label class="toggle-line">
+        Вибрация
+        <input type="checkbox" class="switch" id="vibration"
+          ${settings.vibration?"checked":""}>
+      </label>
+
+      <label class="toggle-line">
+        Режим Think
+        <input type="checkbox" class="switch" id="defaultThink"
+          ${settings.think?"checked":""}>
+      </label>
+
+    </div>
+
+    <div style="height:20px"></div>
+
+    <button id="saveSettings" class="wide primary">
+      Сохранить изменения
+    </button>
+
+    <button id="resetSettings" class="wide muted"
+      style="margin-top:7px">
+      Сбросить настройки
+    </button>
+  `);
+
+  ["creativity","verbosity"].forEach(id => {
+    $("#"+id).oninput = e => {
+      $("#"+id+"Value").textContent = e.target.value+"%";
+    };
+  });
+
+  $("#saveSettings").onclick = () => {
+
+    settings.name = $("#assistantName").value.trim() || "Astra";
+    settings.personality = $("#personality").value.trim();
+
+    settings.creativity = +$("#creativity").value;
+    settings.verbosity = +$("#verbosity").value;
+
+    settings.instructions = $("#instructions").value;
+    settings.particles = $("#particles").checked;
+    settings.minimal = $("#minimal").checked;
+    settings.vibration = $("#vibration").checked;
+    settings.think = $("#defaultThink").checked;
+
+    saveSettings();
+
+    applySettings();
+    closePanel();
+
+    toast("Настройки сохранены");
+  };
+
+  $("#resetSettings").onclick = () => {
+
+    settings = {...defaults};
+
+    saveSettings();
+    applySettings();
+    showSettings();
+  };
+}
+
+/* ==========================================
+   COMPOSER
+========================================== */
+
+const messageInput = $("#message");
+const handle = $("#handle");
+
+let drag = null;
+
+function resizeInput() {
+
+  messageInput.style.height = "auto";
+
+  const maxHeight = Math.max(
+    42,
+    (window.visualViewport?.height || innerHeight)*.35
+  );
+
+  messageInput.style.height =
+    clamp(
+      Math.max(messageInput.scrollHeight,manualHeight),
+      42,
+      maxHeight
+    )+"px";
+}
+
+messageInput.addEventListener("input",()=>{
+  resizeInput();
+  updateSend();
+});
+
+handle.onpointerdown = e => {
+
+  drag = {
+    y:e.clientY,
+    height:messageInput.offsetHeight
+  };
+
+  handle.setPointerCapture(e.pointerId);
+
+  e.preventDefault();
+};
+
+handle.onpointermove = e => {
+
+  if (!drag) return;
+
+  manualHeight = clamp(
+    drag.height+drag.y-e.clientY,
+    42,
+    innerHeight*.35
+  );
+
+  resizeInput();
+};
+
+handle.onpointerup = () => drag = null;
+handle.onpointercancel = () => drag = null;
+
+handle.ondblclick = () => {
+  manualHeight = 42;
+  resizeInput();
+};
+
+function updateSend() {
+
+  const send = $("#send");
+
+  send.innerHTML = icon(busy?"stop":"send");
+
+  send.setAttribute(
+    "aria-label",
+    busy ? "Остановить" : "Отправить"
+  );
+
+  send.classList.toggle(
+    "idle",
+    !busy && !messageInput.value.trim() && !attachments.length
+  );
+}
+
+function resetComposer() {
+
+  messageInput.value = "";
+
+  attachments = [];
+
+  manualHeight = 42;
+
+  renderAttachments();
+  resizeInput();
+  updateSend();
+}
+
+messageInput.addEventListener("keydown",e=>{
+
+  if (
+    e.key==="Enter" &&
+    !e.shiftKey &&
+    !e.isComposing &&
+    !matchMedia("(pointer:coarse)").matches
+  ) {
+    sendMessage();
+  }
+});
+
+$("#send").onclick = () => {
+  if (busy) {
+    cancelGeneration();
+  } else {
+    sendMessage();
+  }
+};
+
+/* ==========================================
+   ATTACHMENTS
+========================================== */
+
+const activeUrls = new Set();
+
+function blobUrl(blob) {
+  const url = URL.createObjectURL(blob);
+
+  activeUrls.add(url);
+
+  return url;
+}
+
+function releaseUrls() {
+  activeUrls.forEach(url=>URL.revokeObjectURL(url));
+  activeUrls.clear();
+}
+
+let attachmentUrls = [];
+
+function renderAttachments() {
+
+  attachmentUrls.forEach(url=>URL.revokeObjectURL(url));
+  attachmentUrls = [];
+
+  $("#attachments").innerHTML = attachments.map((file,i)=>{
+
+    let preview = icon("file");
+
+    if (file.type.startsWith("image/")) {
+
+      const url = URL.createObjectURL(file);
+
+      attachmentUrls.push(url);
+
+      preview = `<img src="${url}" alt="">`;
+    }
+
+    return `
+      <div class="attachment">
+
+        ${preview}
+
+        <span>${esc(file.name)}</span>
+
+        <button data-remove="${i}" aria-label="Убрать вложение">
+          ${icon("close")}
+        </button>
+
+      </div>
+    `;
+
+  }).join("");
+
+  $$("[data-remove]").forEach(button => {
+    button.onclick = () => {
+      attachments.splice(+button.dataset.remove,1);
+      renderAttachments();
+    };
+  });
+
+  updateSend();
+}
+
+function addFiles(files) {
+
+  for (const file of files) {
+
+    if (attachments.length>=8) {
+      toast("Максимум 8 вложений");
+      break;
+    }
+
+    if (file.size>15*1024*1024) {
+      toast("Размер одного файла — до 15 МБ");
+      continue;
+    }
+
+    attachments.push(file);
+  }
+
+  renderAttachments();
+
+  haptic();
+}
+
+["photoInput","fileInput","cameraInput"].forEach(id => {
+
+  $("#"+id).onchange = e => {
+    addFiles(e.target.files);
+    e.target.value = "";
+  };
+});
+
+$("#composer").addEventListener("dragover",e=>e.preventDefault());
+
+$("#composer").addEventListener("drop",e=>{
+  e.preventDefault();
+
+  if (e.dataTransfer.files.length) {
+    addFiles(e.dataTransfer.files);
+  }
+});
+
+messageInput.addEventListener("paste",e=>{
+  if (e.clipboardData.files.length) {
+    addFiles(e.clipboardData.files);
+  }
+});
+
+$("#plusButton").onclick = () => {
+
+  openPanel("Добавить",`
+
+    <div class="options-grid">
+
+      <button class="option" data-action="photo">
+        ${icon("image")}
+        Фотографии
+        <small>Из галереи</small>
+      </button>
+
+      <button class="option" data-action="camera">
+        ${icon("camera")}
+        Камера
+        <small>Сделать снимок</small>
+      </button>
+
+      <button class="option" data-action="file">
+        ${icon("file")}
+        Файлы
+        <small>Документы и код</small>
+      </button>
+
+      <button class="option" data-action="web">
+        ${icon("globe")}
+        Интернет
+        <small>Открыть ссылку</small>
+      </button>
+
+      <button class="option" data-action="art">
+        ${icon("spark")}
+        Создать арт
+        <small>Локальная графика</small>
+      </button>
+
+      <button class="option" data-action="app">
+        ${icon("code")}
+        Интерактив
+        <small>Мини-приложение</small>
+      </button>
+
+      <button class="option" data-action="voice">
+        ${icon("mic")}
+        Голос
+        <small>Диктовка текста</small>
+      </button>
+
+      <button class="option" data-action="library">
+        ${icon("library")}
+        Библиотека
+        <small>Созданные файлы</small>
+      </button>
+
+    </div>
+  `);
+
+  $$("[data-action]").forEach(b => {
+
+    b.onclick = () => {
+
+      const action = b.dataset.action;
+
+      if (action==="web") return showInternet();
+      if (action==="library") return showLibrary();
+
+      closePanel();
+
+      if (action==="photo") $("#photoInput").click();
+
+      if (action==="file") $("#fileInput").click();
+
+      if (action==="camera") $("#cameraInput").click();
+
+      if (action==="voice") startVoice();
+
+      if (action==="art") {
+        messageInput.value = "Создай арт: ";
+        messageInput.focus();
+      }
+
+      if (action==="app") {
+        messageInput.value = "Создай интерактивный таймер";
+        messageInput.focus();
+      }
+
+      resizeInput();
+      updateSend();
+    };
+  });
+};
+
+/* ==========================================
+   VOICE
+========================================== */
+
+function startVoice() {
+
+  const Speech =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Speech) {
+    toast("В этом браузере диктовка недоступна");
+    return;
+  }
+
+  const recognition = new Speech();
+
+  recognition.lang = "ru-RU";
+  recognition.interimResults = false;
+
+  recognition.onresult = e => {
+    messageInput.value +=
+      (messageInput.value ? " " : "")+
+      e.results[0][0].transcript;
+
+    resizeInput();
+    updateSend();
+  };
+
+  recognition.onerror = () => {
+    toast("Не удалось распознать речь");
+  };
+
+  try {
+    recognition.start();
+    toast("Слушаю…");
+  } catch {
+    toast("Микрофон недоступен");
+  }
+}
+
+$("#micButton").onclick = startVoice;
+
+/* ==========================================
+   INTERNET READER
+========================================== */
+
+async function fetchText(raw,signal) {
+
+  const url = new URL(raw);
+
+  if (
+    !["https:","http:"].includes(url.protocol) ||
+    url.username ||
+    url.password
+  ) {
+    throw new Error("Нужна обычная ссылка HTTP или HTTPS");
+  }
+
+  const response = await fetch(url,{
+    credentials:"omit",
+    referrerPolicy:"no-referrer",
+    signal
+  });
+
+  if (!response.ok) {
+    throw new Error("HTTP "+response.status);
+  }
+
+  const type = response.headers.get("content-type") || "";
+
+  if (
+    type &&
+    !/text\/|json|xml|javascript|markdown|csv/i.test(type)
+  ) {
+    throw new Error("Ссылка не является текстовым документом");
+  }
+
+  const max = 2*1024*1024;
+
+  if (+response.headers.get("content-length")>max) {
+    throw new Error("Ограничение демо — 2 МБ");
+  }
+
+  const reader = response.body?.getReader();
+
+  let text = "";
+
+  if (reader) {
+    const decoder = new TextDecoder();
+    let count = 0;
+
+    while (true) {
+      const {done,value} = await reader.read();
+
+      if (done) break;
+
+      count += value.byteLength;
+
+      if (count>max) {
+        await reader.cancel();
+        throw new Error("Документ превышает 2 МБ");
+      }
+
+      text += decoder.decode(value,{stream:true});
+    }
+
+    text += decoder.decode();
+
+  } else {
+    text = await response.text();
+
+    if (text.length>max) {
+      throw new Error("Слишком большой документ");
+    }
+  }
+
+  if (/text\/html/i.test(type)) {
+
+    text = text
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,"")
+      .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,"")
+      .replace(/<[^>]+>/g," ")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+
+  return text;
+}
+
+function showInternet() {
+
+  openPanel("Интернет",`
+
+    <p>Открывайте публичные текстовые документы по прямой ссылке.
+    Некоторые сайты запрещают чтение из браузера через CORS.</p>
+
+    <input id="netUrl" type="url" class="field"
+      placeholder="https://example.com/file.txt">
+
+    <button id="openUrl" class="wide primary"
+      style="margin-top:12px">
+      ${icon("globe")} Открыть документ
+    </button>
+
+    <pre id="netPreview" class="net-preview" hidden></pre>
+
+    <div id="netActions" hidden>
+
+      <button class="wide glass" id="attachWeb">
+        ${icon("plus")} Прикрепить к сообщению
+      </button>
+
+      <button class="wide glass" id="downloadWeb"
+        style="margin-top:8px">
+        ${icon("download")} Скачать TXT
+      </button>
+
+    </div>
+
+    <div class="section-label">Поиск в интернете</div>
+
+    <input id="searchQuery" class="field"
+      placeholder="Что найти?">
+
+    <button class="wide glass" id="externalSearch"
+      style="margin-top:10px">
+      Открыть поиск в браузере
+    </button>
+  `);
+
+  let loaded = null;
+
+  $("#externalSearch").onclick = () => {
+
+    const q = $("#searchQuery").value.trim();
+
+    if (!q) return;
+
+    window.open(
+      "https://www.google.com/search?q="+encodeURIComponent(q),
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  $("#openUrl").onclick = async () => {
+
+    const button = $("#openUrl");
+    const preview = $("#netPreview");
+    const actions = $("#netActions");
+    const url = $("#netUrl").value.trim();
+
+    loaded = null;
+
+    actions.hidden = true;
+    preview.hidden = false;
+    preview.textContent = "Загружаю документ…";
+    button.disabled = true;
+
+    const controller = new AbortController();
+
+    const timer = setTimeout(()=>controller.abort(),15000);
+
+    try {
+
+      const text = await fetchText(url,controller.signal);
+
+      loaded = new File([text],"astra-web.txt",{
+        type:"text/plain;charset=utf-8"
+      });
+
+      preview.textContent = text.slice(0,6000)+
+        (text.length>6000?"\n\nПоказан фрагмент документа.":"");
+
+      actions.hidden = false;
+
+    } catch (error) {
+
+      preview.textContent =
+        "Не удалось открыть документ.\n"+
+        error.message+
+        "\n\nПроверьте ссылку и разрешения сайта.";
+
+    } finally {
+      clearTimeout(timer);
+      button.disabled = false;
+    }
+  };
+
+  $("#attachWeb").onclick = () => {
+    if (!loaded) return;
+
+    addFiles([loaded]);
+    closePanel();
+  };
+
+  $("#downloadWeb").onclick = () => {
+    if (loaded) downloadBlob(loaded,loaded.name);
+  };
+}
+
+$("#webButton").onclick = showInternet;
+
+/* ==========================================
+   ART GENERATOR
+   LOCAL PROCEDURAL GRAPHICS
+========================================== */
+
+function createArt(prompt) {
+
+  const output = document.createElement("canvas");
+
+  output.width = 1080;
+  output.height = 1080;
+
+  const g = output.getContext("2d");
+
+  let seed = 17;
+
+  for (const ch of prompt) {
+    seed = (seed*31+ch.charCodeAt(0))>>>0;
+  }
+
+  function random() {
+    seed = (Math.imul(seed,1664525)+1013904223)>>>0;
+    return seed/4294967296;
+  }
+
+  const hue = Math.floor(random()*360);
+
+  const colored = !/чёрн|черн|монохром|серый/i.test(prompt);
+
+  g.fillStyle = "#020204";
+  g.fillRect(0,0,1080,1080);
+
+  const background = g.createRadialGradient(
+    540,540,20,540,540,700
+  );
+
+  background.addColorStop(
+    0,
+    colored ? `hsla(${hue},80%,35%,.31)` : "#383838"
+  );
+
+  background.addColorStop(1,"#000");
+
+  g.fillStyle = background;
+  g.fillRect(0,0,1080,1080);
+
+  for (let i=0;i<1800;i++) {
+    const x=random()*1080;
+    const y=random()*1080;
+    const s=random()*1.7;
+
+    g.fillStyle=`rgba(255,255,255,${random()*.35})`;
+
+    g.fillRect(x,y,s,s);
+  }
+
+  g.save();
+  g.translate(540,540);
+  g.rotate(random()*Math.PI);
+
+  g.globalCompositeOperation="screen";
+
+  const complexity = 3+Math.floor(random()*6);
+
+  for (let j=0;j<195;j++) {
+
+    g.beginPath();
+
+    for (let i=0;i<=440;i++) {
+
+      const a=i/440*Math.PI*2;
+
+      const radius =
+        275+
+        62*Math.sin(a*complexity+j*.017)+
+        28*Math.cos(a*3-j*.03)+
+        j*.41;
+
+      const x =
+        Math.cos(a)*radius+
+        Math.sin(a*2+j*.04)*38;
+
+      const y =
+        Math.sin(a)*radius*.86+
+        Math.cos(a*4+j*.028)*32;
+
+      if (i===0) g.moveTo(x,y);
+      else g.lineTo(x,y);
+    }
+
+    g.strokeStyle = colored
+      ? `hsla(${hue+j*.35},85%,72%,.095)`
+      : `rgba(255,255,255,.09)`;
+
+    g.lineWidth = .45+random()*.9;
+
+    g.stroke();
+  }
+
+  g.restore();
+
+  return new Promise((resolve,reject)=>{
+    output.toBlob(blob=>{
+      if (blob) resolve(blob);
+      else reject(new Error("Не удалось создать изображение"));
+    },"image/png");
+  });
+}
+
+/* ==========================================
+   MINI APPLICATIONS
+========================================== */
+
+function miniApp(type) {
+
+  const timer = type==="timer";
+
+  return `<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:#fff;
+  background:#090909;
+  font-family:Arial,sans-serif;
+  display:grid;
+  place-items:center;
+  min-height:100vh;
+  text-align:center
+}
+main{width:100%;padding:18px}
+small{color:#777;letter-spacing:3px;font-size:10px}
+h1{font-size:18px;font-weight:500;margin:13px 0}
+#value{
+  margin:15px auto 22px;
+  font-size:60px;
+  font-weight:300;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-3px
+}
+button{
+  border:none;
+  background:white;
+  color:black;
+  padding:13px 21px;
+  border-radius:25px;
+  font-size:14px;
+  font-weight:600;
+  cursor:pointer;
+  touch-action:manipulation
+}
+button:active{transform:scale(.94)}
+#reset{background:#242424;color:#ddd}
+#bar{
+  width:75%;
+  height:4px;
+  margin:20px auto;
+  background:#242424;
+  border-radius:5px;
+  overflow:hidden
+}
+#progress{
+  width:100%;
+  height:100%;
+  background:#eee;
+  border-radius:5px;
+  transition:width .3s
+}
+#note{font-size:12px;color:#777;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<small>ASTRA MINI</small>
+<h1>${timer?"Таймер фокусировки":"Реактор энергии"}</h1>
+<div id="value">${timer?"25:00":"0"}</div>
+<div id="bar"><div id="progress"></div></div>
+<button id="start">${timer?"Старт":"Зарядить"}</button>
+<button id="reset">Сброс</button>
+<div id="note">${timer?"25 минут для одной задачи":"Наберите 100 единиц энергии"}</div>
+</main>
+<script>
+const v=document.getElementById("value");
+const start=document.getElementById("start");
+const reset=document.getElementById("reset");
+const progress=document.getElementById("progress");
+const note=document.getElementById("note");
+
+${timer?`
+let seconds=1500;
+let end=0;
+let interval=null;
+
+function draw(){
+  v.textContent=
+    String(Math.floor(seconds/60)).padStart(2,"0")+
+    ":"+
+    String(seconds%60).padStart(2,"0");
+
+  progress.style.width=seconds/1500*100+"%";
+}
+
+function pause(){
+  clearInterval(interval);
+  interval=null;
+  start.textContent="Старт";
+}
+
+start.onclick=()=>{
+  if(interval){
+    pause();
+    return;
+  }
+
+  if(seconds<=0)seconds=1500;
+
+  end=Date.now()+seconds*1000;
+  start.textContent="Пауза";
+
+  interval=setInterval(()=>{
+    seconds=Math.max(0,Math.ceil((end-Date.now())/1000));
+    draw();
+
+    if(!seconds){
+      pause();
+      note.textContent="Готово. Время отдохнуть.";
+    }
+  },250);
+};
+
+reset.onclick=()=>{
+  pause();
+  seconds=1500;
+  note.textContent="25 минут для одной задачи";
+  draw();
+};
+` : `
+let energy=0;
+
+progress.style.width="0%";
+
+start.onclick=()=>{
+  energy=Math.min(100,energy+1);
+  v.textContent=energy;
+  progress.style.width=energy+"%";
+
+  if(energy===100){
+    note.textContent="Реактор полностью заряжен!";
+    start.disabled=true;
+  }
+};
+
+reset.onclick=()=>{
+  energy=0;
+  v.textContent="0";
+  progress.style.width="0%";
+  start.disabled=false;
+  note.textContent="Наберите 100 единиц энергии";
+};
+`}
+
+<\/script>
+</body>
+</html>`;
+}
+
+/* ==========================================
+   FILE GENERATOR
+========================================== */
+
+function createFile(prompt) {
+
+  const text = prompt.toLowerCase();
+
+  const date = new Date().toLocaleDateString("ru-RU");
+
+  const title = prompt.replace(
+    /создай|сделай|файл|сохрани|\.txt|\.md|\.csv|\.json|\.py/gi,
+    ""
+  ).trim() || "Новый проект";
+
+  const steps = [
+    "Определить цель и аудиторию",
+    "Подготовить требования",
+    "Создать первый прототип",
+    "Проверить функциональность",
+    "Собрать обратную связь",
+    "Подготовить публикацию"
+  ];
+
+  let content = "";
+  let ext = "txt";
+  let mime = "text/plain;charset=utf-8";
+
+  if (/csv|таблиц/.test(text)) {
+
+    ext = "csv";
+    mime = "text/csv;charset=utf-8";
+
+    content = "\uFEFFНомер;Задача;Статус\n"+
+      steps.map((step,i)=>
+        `${i+1};${step};Запланировано`
+      ).join("\n");
+
+  } else if (/json/.test(text)) {
+
+    ext = "json";
+    mime = "application/json";
+
+    content = JSON.stringify({
+      project:title,
+      created:new Date().toISOString(),
+      steps:steps.map((name,i)=>({
+        id:i+1,
+        name,
+        completed:false
+      }))
+    },null,2);
+
+  } else if (/python|\.py|питон/.test(text)) {
+
+    ext = "py";
+
+    content =
+`# ASTRA 2.0 — демонстрационный шаблон
+PROJECT = ${JSON.stringify(title)}
+
+def main():
+    print("Проект:", PROJECT)
+    tasks = ${JSON.stringify(steps,null,4)}
+
+    for index, task in enumerate(tasks, 1):
+        print(f"{index}. {task}")
+
+if __name__ == "__main__":
+    main()
+`;
+
+  } else if (/markdown|\.md|отчёт|отчет/.test(text)) {
+
+    ext = "md";
+    mime = "text/markdown;charset=utf-8";
+
+    content =
+`# ${title}
+
+Дата: ${date}
+
+## Цель
+
+Создать и проверить минимальную рабочую версию проекта.
+
+## План
+
+${steps.map(s=>"- [ ] "+s).join("\n")}
+
+## Критерии готовности
+
+- Основные функции работают.
+- Интерфейс проверен на телефоне.
+- Известные ограничения описаны.
+`;
+
+  } else {
+
+    content =
+`${title}
+
+Дата: ${date}
+
+План работы:
+
+${steps.map((s,i)=>(i+1)+". "+s).join("\n")}
+`;
+  }
+
+  return {
+    kind:"file",
+    name:"astra-project."+ext,
+    blob:new Blob([content],{type:mime})
+  };
+}
+
+/* ==========================================
+   ARTIFACTS AND LIBRARY
+========================================== */
+
+function downloadBlob(blob,name) {
+
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = name;
+
+  document.body.appendChild(a);
+
+  a.click();
+  a.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+function formatSize(size) {
+  return size<1024
+    ? size+" Б"
+    : size<1048576
+      ? (size/1024).toFixed(1)+" КБ"
+      : (size/1048576).toFixed(1)+" МБ";
+}
+
+function renderArtifact(container,artifact) {
+
+  const card = document.createElement("div");
+
+  card.className = "result-card";
+
+  if (artifact.kind==="art") {
+
+    const img = document.createElement("img");
+
+    img.src = blobUrl(artifact.blob);
+    img.alt = "Абстрактная графика ASTRA";
+
+    card.appendChild(img);
+  }
+
+  if (artifact.kind==="app") {
+
+    const iframe = document.createElement("iframe");
+
+    iframe.setAttribute("sandbox","allow-scripts");
+
+    iframe.title = artifact.name;
+
+    iframe.srcdoc = artifact.source;
+
+    card.appendChild(iframe);
+  }
+
+  const info = document.createElement("div");
+
+  info.className = "result-info";
+
+  info.innerHTML = `
+    ${icon(
+      artifact.kind==="app"?"code":
+      artifact.kind==="art"?"image":"file"
+    )}
+
+    <div class="grow">
+      <div class="result-title">${esc(artifact.name)}</div>
+      <div class="result-type">${formatSize(artifact.blob.size)}</div>
+    </div>
+
+    <button class="download">
+      ${icon("download")}
+      Скачать
+    </button>
+  `;
+
+  info.querySelector("button").onclick = () => {
+    downloadBlob(artifact.blob,artifact.name);
+  };
+
+  card.appendChild(info);
+
+  container.appendChild(card);
+}
+
+function showLibrary() {
+
+  const artifacts = chats.flatMap(chat=>
+    chat.messages
+      .filter(m=>m.artifact)
+      .map(m=>({
+        ...m.artifact,
+        chatId:chat.id
+      }))
+  );
+
+  openPanel("Библиотека",`
+
+    <p>${artifacts.length} объектов · Сохранено на устройстве</p>
+
+    <div class="list">
+
+      ${artifacts.map((a,i)=>`
+
+        <div class="item">
+
+          ${a.kind==="art"
+            ? `<img class="library-preview"
+                src="${blobUrl(a.blob)}" alt="">`
+            : icon(a.kind==="app"?"code":"file")}
+
+          <button class="grow"
+            style="text-align:left;overflow-wrap:anywhere"
+            data-library-open="${i}">
+
+            <strong>${esc(a.name)}</strong>
+
+            <small>${formatSize(a.blob.size)}</small>
+
+          </button>
+
+          <button class="round glass"
+            data-library-download="${i}"
+            aria-label="Скачать">
+
+            ${icon("download")}
+
+          </button>
+
+        </div>
+
+      `).join("")}
+
+    </div>
+
+    ${!artifacts.length?`
+      <div style="
+        text-align:center;
+        padding:50px 10px;
+        color:#777
+      ">
+        <div style="display:flex;justify-content:center">
+          ${icon("library")}
+        </div>
+
+        <p>Пока здесь пусто</p>
+
+        <div class="small">
+          Создайте изображение, файл или интерактив.
+        </div>
+      </div>
+    `:""}
+  `);
+
+  $$("[data-library-download]").forEach(b => {
+    b.onclick = () => {
+      const a = artifacts[+b.dataset.libraryDownload];
+
+      downloadBlob(a.blob,a.name);
+    };
+  });
+
+  $$("[data-library-open]").forEach(b => {
+    b.onclick = () => {
+
+      const a = artifacts[+b.dataset.libraryOpen];
+
+      openPanel(a.name,'<div id="artifactPreview"></div>');
+
+      renderArtifact($("#artifactPreview"),a);
+    };
+  });
+}
+
+/* ==========================================
+   CHAT RENDERING
+========================================== */
+
+function scrollBottom() {
+
+  const area = $("#chatArea");
+
+  requestAnimationFrame(()=>{
+    area.scrollTop = area.scrollHeight;
+  });
+}
+
+function newChat(announce=true) {
+
+  cancelGeneration();
+
+  closePanel();
+
+  current = {
+    id:uid(),
+    owner:plan[0],
+    title:"Новый чат",
+    updated:Date.now(),
+    messages:[]
+  };
+
+  resetComposer();
+  renderChat();
+
+  if (announce) toast("Новый чат");
+}
+
+$("#newButton").onclick = () => newChat();
+
+function renderChat() {
+
+  releaseUrls();
+
+  $("#messages").innerHTML = "";
+
+  $("#hero").hidden = !!current.messages.length;
+
+  current.messages.forEach(m=>renderMessage(m));
+
+  scrollBottom();
+
+  lastFrame = 0;
+}
+
+function renderMessage(m) {
+
+  $("#hero").hidden = true;
+
+  const row = document.createElement("div");
+
+  row.className = "message-row";
+
+  if (m.role==="user") {
+
+    row.classList.add("user-row");
+
+    const bubble = document.createElement("div");
+
+    bubble.className = "user-bubble";
+
+    bubble.textContent = m.text;
+
+    for (const file of m.files || []) {
+
+      if (file.type.startsWith("image/")) {
+
+        const image = document.createElement("img");
+
+        image.src = blobUrl(file);
+        image.alt = file.name;
+
+        bubble.appendChild(image);
+
+      } else {
+
+        const entry = document.createElement("button");
+
+        entry.className = "user-file";
+
+        entry.innerHTML = icon("file")+esc(file.name);
+
+        entry.onclick = () => downloadBlob(file,file.name);
+
+        bubble.appendChild(entry);
+      }
+    }
+
+    row.appendChild(bubble);
+
+  } else {
+
+    row.innerHTML = `
+      <div class="assistant-label">
+
+        ${icon("logo")}
+
+        <span>${esc(m.name || settings.name)}</span>
+
+        <span style="color:#4e4e4e">·</span>
+
+        <span>${esc(m.model || settings.model)}</span>
+
+      </div>
+    `;
+
+    if (m.think) {
+
+      const box = document.createElement("details");
+
+      box.className = "think-box";
+
+      box.open = !!m.pending;
+
+      box.innerHTML = `
+        <summary class="${m.pending?"thinking":""}">
+          ${icon("brain")}
+          <span>
+            ${m.pending?"Выполняю…":"Этапы работы"}
+            · ${esc(m.level)}
+          </span>
+        </summary>
+
+        <div class="think-content"></div>
+      `;
+
+      box.querySelector(".think-content").textContent =
+        (m.steps || []).join("\n");
+
+      row.appendChild(box);
+    }
+
+    const text = document.createElement("div");
+
+    text.className = "assistant-text";
+
+    text.textContent = m.text;
+
+    row.appendChild(text);
+
+    if (m.artifact) {
+      renderArtifact(row,m.artifact);
+    }
+
+    if (!m.pending) appendActions(row,m);
+  }
+
+  $("#messages").appendChild(row);
+
+  return row;
+}
+
+function appendActions(row,m) {
+
+  const tools = document.createElement("div");
+
+  tools.className = "msg-actions";
+
+  tools.innerHTML = `
+    <button aria-label="Скопировать">
+      ${icon("copy")}
+    </button>
+
+    <button aria-label="Скачать ответ">
+      ${icon("download")}
+    </button>
+  `;
+
+  const buttons = tools.querySelectorAll("button");
+
+  buttons[0].onclick = async () => {
+
+    try {
+      await navigator.clipboard.writeText(m.text);
+
+      toast("Ответ скопирован");
+    } catch {
+      toast("Копирование недоступно в этом браузере");
+    }
+  };
+
+  buttons[1].onclick = () => {
+
+    downloadBlob(
+      new Blob([m.text],{type:"text/plain;charset=utf-8"}),
+      "astra-answer.txt"
+    );
+  };
+
+  row.appendChild(tools);
+}
+
+/* ==========================================
+   DEMO RESPONSE ENGINE
+========================================== */
+
+async function demoResponse(text,files) {
+
+  const low = text.toLowerCase();
+
+  if (
+    /создай арт|нарисуй|изображение|сгенерируй фото|картинк/.test(low)
+  ) {
+
+    const blob = await createArt(text);
+
+    return {
+      text:
+        "Создал оригинальную абстрактную композицию в разрешении 1080 × 1080. Это локальная графика, не генерация фотографии нейросетью.",
+      artifact:{
+        kind:"art",
+        name:"astra-art.png",
+        blob
+      }
+    };
+  }
+
+  if (/интерактив|таймер|игр[ау]|кликер|\.html/.test(low)) {
+
+    const timer = /таймер|фокус/.test(low);
+
+    const source = miniApp(timer?"timer":"game");
+
+    return {
+      text:timer
+        ? "Готово. Таймер фокусировки работает прямо в чате. Его также можно скачать отдельным HTML-файлом."
+        : "Собрал демонстрационную мини-игру. Заряди реактор до 100 единиц энергии.",
+      artifact:{
+        kind:"app",
+        name:timer?"astra-timer.html":"astra-reactor.html",
+        source,
+        blob:new Blob([source],{
+          type:"text/html;charset=utf-8"
+        })
+      }
+    };
+  }
+
+  if (files.length) {
+
+    const readable = files.find(f=>
+      f.type.startsWith("text/") ||
+      /\.(txt|md|json|csv|js|css|py)$/i.test(f.name)
+    );
+
+    if (readable) {
+
+      const source = await readable.slice(0,1000000).text();
+
+      const lines = source.split(/\r?\n/).length;
+
+      const words = source.trim()
+        ? source.trim().split(/\s+/).length
+        : 0;
+
+      return {
+        text:
+          `Документ: ${readable.name}\n\n`+
+          `Размер: ${formatSize(readable.size)}\n`+
+          `Строк: ${lines}\n`+
+          `Слов: ${words}\n\n`+
+          `Начало документа:\n\n${source.slice(0,800)}`+
+          (source.length>800?"\n\n…":"")+
+          (readable.size>1000000
+            ? "\n\nСтатистика рассчитана по первому мегабайту."
+            : "")
+      };
+    }
+
+    return {
+      text:
+        `Прикреплено файлов: ${files.length}.\n\n`+
+        files.map(f=>f.name+" · "+formatSize(f.size)).join("\n")+
+        "\n\nФайлы сохранены в чате. Для смыслового анализа фотографий и документов потребуется подключение модели."
+    };
+  }
+
+  if (/файл|отчёт|отчет|таблиц|\.md|\.txt|\.csv|\.json|\.py/.test(low)) {
+
+    return {
+      text:"Подготовил демонстрационный шаблон. Его можно скачать или открыть позже в библиотеке.",
+      artifact:createFile(text)
+    };
+  }
+
+  if (/найди|интернет|поиск|новости|https?:\/\//.test(low)) {
+
+    return {
+      text:
+        "Нажми на глобус рядом с полем сообщения. В панели интернета можно открыть публичный текстовый документ, скачать его или запустить поиск в браузере.\n\nАвтоматический поиск нейросетью пока не подключён."
+    };
+  }
+
+  if (/привет|здравствуй|добрый день/.test(low)) {
+
+    return {
+      text:
+        `Привет! Я ${settings.name}.\n\n`+
+        "Попробуй попросить меня создать арт, интерактивный таймер, мини-игру или файл с планом проекта."
+    };
+  }
+
+  if (/план|изуч|обучени/.test(low)) {
+
+    return {
+      text:
+        "Предлагаю начать с четырёх этапов:\n\n"+
+        "01. Определить конечный результат.\n"+
+        "02. Разделить задачу на небольшие части.\n"+
+        "03. Собрать первую рабочую версию.\n"+
+        "04. Проверить результат и исправить недостатки.\n\n"+
+        "В демоверсии этот план можно сохранить в Markdown или CSV."
+    };
+  }
+
+  const short =
+    settings.verbosity<30 ||
+    settings.personality==="Краткий и прямой";
+
+  return {
+    text:short
+      ? "Сейчас работает деморежим. Доступны файлы, графика, таймер и мини-игра."
+      : `Запрос получен: «${text.slice(0,220)}».\n\n`+
+        `Сейчас активен профиль ${settings.model} в деморежиме. `+
+        "Для свободного диалога потребуется подключить настоящий AI API.\n\n"+
+        "Уже сейчас можно проверить:\n"+
+        "• Создай арт: чёрная дыра\n"+
+        "• Создай интерактивный таймер\n"+
+        "• Создай игру-кликер\n"+
+        "• Сделай файл .json\n"+
+        "• Создай таблицу .csv"
+  };
+}
+
+/* ==========================================
+   GENERATION PIPELINE
+========================================== */
+
+let running = null;
+
+function cancelGeneration() {
+  requestController?.abort();
+  requestController = null;
+  generation++;
+
+  if (running) {
+
+    const {chat,answer} = running;
+
+    answer.pending = false;
+
+    if (!answer.text) answer.text = "Ошибка подключения";
+
+    answer.steps.push("Выполнение остановлено");
+
+    commitChat(chat);
+
+    running = null;
+
+    busy = false;
+
+    if (current===chat) renderChat();
+
+    updateSend();
+  }
+}
+
+async function sendMessage(raw) {
+
+  if (busy || !current) return;
+
+  const text = (raw ?? messageInput.value).trim();
+
+  if (!text && !attachments.length) return;
+
+  if (expired()) {
+    toast("Срок действия тарифа закончился");
+    return;
+  }
+
+  if (remaining()<=0) {
+    toast("Лимит сообщений исчерпан");
+    return;
+  }
+
+  const token = ++generation;
+  const chat = current;
+  const files = [...attachments];
+
+  busy = true;
+
+  account.used++;
+
+  save("astra2-account-"+plan[0],account);
+
+  updateCaption();
+
+  if (!chat.messages.length) {
+    chat.title = text.slice(0,42) || files[0]?.name || "Вложение";
+  }
+
+  const user = {
+    role:"user",
+    text,
+    files
+  };
+
+  chat.messages.push(user);
+
+  renderMessage(user);
+
+  commitChat(chat);
+
+  resetComposer();
+
+  haptic();
+
+  const answer = {
+    role:"assistant",
+    name:settings.name,
+    model:settings.model,
+    text:"",
+    think:settings.think,
+    level:levelNames[settings.level-1],
+    steps:[],
+    pending:true
+  };
+
+  chat.messages.push(answer);
+
+  running = {chat,answer};
+
+  const row = renderMessage(answer);
+
+  const output = row.querySelector(".assistant-text");
+  const progress = row.querySelector(".think-content");
+
+  scrollBottom();
+
+  try {
+
+    const stages = [];
+
+    if (answer.think) {
+
+      if (files.length) stages.push("Вложения доступны для обработки");
+
+      if (settings.level>=3) {
+        stages.push("Подготовка формата результата");
+      }
+
+      if (settings.level>=4) {
+        stages.push("Подготовка карточки и действий");
+      }
+
+      for (const stage of stages) {
+
+        if (token!==generation) return;
+
+        answer.steps.push(stage);
+
+        progress.textContent = answer.steps.join("\n");
+
+        scrollBottom();
+
+        await wait(160+settings.level*45);
+      }
+
+    } else {
+      await wait(180);
+    }
+
+    if (token!==generation) return;
+
+    const result = await realResponse(text,files);
+
+answer.remote = true;
+
+    if (token!==generation) return;
+
+    if (answer.think) {
+
+      answer.steps.push("Результат подготовлен");
+
+      progress.textContent = answer.steps.join("\n");
+
+      const details = row.querySelector("details");
+
+      details.querySelector("summary").classList.remove("thinking");
+
+      details.querySelector("summary span").textContent =
+        "Этапы работы · "+answer.level;
+
+      details.open = false;
+    }
+
+    const chars = Array.from(result.text);
+
+    for (let i=0;i<chars.length;i+=5) {
+
+      if (token!==generation) return;
+
+      answer.text += chars.slice(i,i+5).join("");
+
+      output.textContent = answer.text;
+
+      const area = $("#chatArea");
+
+      if (area.scrollHeight-area.scrollTop-area.clientHeight<120) {
+        scrollBottom();
+      }
+
+      if (!reducedMotion) await wait(13);
+    }
+
+    if (result.artifact) {
+
+      answer.artifact = result.artifact;
+
+      renderArtifact(row,result.artifact);
+
+      scrollBottom();
+    }
+
+    answer.pending = false;
+
+    appendActions(row,answer);
+
+    commitChat(chat);
+
+  } catch (error) {
+
+    if (token!==generation) return;
+
+    requestController = null;
+    answer.pending = false;
+
+    answer.text = "Ошибка подключения к ASTRA API: " + (error?.message || "неизвестная ошибка");
+
+    answer.steps.push("Ошибка выполнения");
+
+    commitChat(chat);
+
+    renderChat();
+
+  } finally {
+
+    if (token===generation) {
+
+      running = null;
+      busy = false;
+
+      updateSend();
+
+      haptic(12);
+    }
+  }
+}
+
+$$("[data-prompt]").forEach(b=>{
+
+  b.onclick = () => sendMessage(b.dataset.prompt);
+});
+
+/* ==========================================
+   ASTRA SERVER API
+========================================== */
+
+async function astraAPI(path, body, signal) {
+
+  const response = await fetch("/api/" + path, {
+    method: body ? "POST" : "GET",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Astra-Client": "web"
+    },
+    body: body ? JSON.stringify(body) : undefined,
+    signal,
+    cache: "no-store"
+  });
+
+  let result;
+
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("Сервер вернул некорректный ответ (HTTP " + response.status + ")");
+  }
+
+  if (!response.ok) {
+    const message = result?.error?.message || result?.error || result?.message;
+    throw new Error(typeof message === "string" ? message : "Ошибка сервера (HTTP " + response.status + ")");
+  }
+
+  return result;
+}
+
+function modelOwner(model) {
+  return model.owner || model.owned_by || model.provider || "Доступные модели";
+}
+
+async function loadTundraModels() {
+
+  try {
+    const result = await astraAPI("models");
+    const list = Array.isArray(result?.data)
+      ? result.data
+      : Array.isArray(result?.data?.data)
+        ? result.data.data
+        : [];
+
+    if (!list.length) {
+      throw new Error("Сервер не вернул список моделей");
+    }
+
+    const groups = new Map();
+
+    for (const model of list) {
+      if (!model || typeof model.id !== "string" || !model.id.trim()) continue;
+      const owner = modelOwner(model);
+      if (!groups.has(owner)) groups.set(owner, []);
+      groups.get(owner).push([model.id, model.description || "Модель через ASTRA API"]);
+    }
+
+    const available = [...groups.values()].flat();
+    if (!available.length) throw new Error("В каталоге нет корректных идентификаторов моделей");
+
+    models.length = 0;
+    for (const [group, items] of groups) models.push({ group, items });
+
+    if (!available.some(item => item[0] === settings.model)) {
+      settings.model = available[0][0];
+    }
+
+    apiModelsReady = true;
+    saveSettings();
+    applySettings();
+
+    // Refresh the model picker if it is currently open.
+    const search = $("#modelSearch");
+    if (search) search.dispatchEvent(new Event("input", { bubbles: true }));
+
+    toast("Подключено моделей: " + available.length);
+    return available.length;
+
+  } catch (err) {
+    apiModelsReady = false;
+    console.error("ASTRA models API:", err);
+    toast("Не удалось загрузить модели: " + err.message);
+    return 0;
+  }
+}
+
+function extractAssistantText(payload) {
+  // ASTRA server wraps the provider response as { requestId, data: providerResult }.
+  // Providers may return OpenAI-compatible, Responses-style, or nested data shapes.
+  const roots = [payload, payload?.data, payload?.result, payload?.response,
+    payload?.data?.data, payload?.data?.result, payload?.result?.data];
+
+  const readText = value => {
+    if (typeof value === "string") return value;
+    if (Array.isArray(value)) {
+      return value.map(part => {
+        if (typeof part === "string") return part;
+        if (typeof part?.text === "string") return part.text;
+        if (typeof part?.content === "string") return part.content;
+        if (part?.type === "text" && typeof part?.text === "string") return part.text;
+        return "";
+      }).join("");
+    }
+    if (value && typeof value === "object") {
+      if (typeof value.text === "string") return value.text;
+      if (typeof value.content === "string") return value.content;
+    }
+    return "";
+  };
+
+  for (const data of roots) {
+    if (!data || typeof data !== "object") continue;
+
+    const candidates = [
+      data.choices?.[0]?.message?.content,
+      data.choices?.[0]?.delta?.content,
+      data.choices?.[0]?.text,
+      data.output_text,
+      data.message?.content,
+      data.message?.text,
+      data.result?.message?.content,
+      data.result?.text,
+      data.response?.output_text,
+      data.response?.content,
+      data.content,
+      data.text
+    ];
+
+    for (const candidate of candidates) {
+      const text = readText(candidate);
+      if (text.trim()) return text;
+    }
+
+    // Responses API can return an array of output blocks.
+    if (Array.isArray(data.output)) {
+      const text = data.output.map(item => {
+        if (typeof item?.text === "string") return item.text;
+        if (Array.isArray(item?.content)) return readText(item.content);
+        return "";
+      }).join("");
+      if (text.trim()) return text;
+    }
+  }
+
+  const shape = payload && typeof payload === "object"
+    ? Object.keys(payload).join(", ") || "пустой объект"
+    : typeof payload;
+  throw new Error("Сервер ответил, но формат текста модели неизвестен. Поля ответа: " + shape + ". Проверь формат ответа CLODEx в server.js.");
+}
+
+async function messageForAPI(message) {
+  let content = message.text || "";
+  const files = Array.isArray(message.files) ? message.files : [];
+
+  for (const file of files) {
+    if (!file) continue;
+
+    const name = file.name || "вложение";
+    const type = file.type || "";
+
+    if (type.startsWith("text/") || /\.(txt|md|json|csv|js|css|html|py|xml|yaml|yml|log)$/i.test(name)) {
+      if (typeof file.text === "function" && file.size <= 200000) {
+        content += "\n\n[Содержимое файла: " + name + "]\n" + await file.text();
+      } else {
+        content += "\n\n[Файл: " + name + ", размер: " + formatSize(file.size || 0) + "]";
+      }
+    } else {
+      content += "\n\n[Прикреплён файл: " + name + ". Текущий серверный API передаёт модели только текст, содержимое этого файла не отправлено.]";
+    }
+  }
+
+  return { role: message.role, content };
+}
+
+async function realResponse(text, files) {
+
+  if (!apiModelsReady) {
+    throw new Error("Каталог моделей ещё не подключён. Проверь работу сервера /api/models.");
+  }
+
+  if (!settings.model) throw new Error("Не выбрана модель");
+
+  requestController = new AbortController();
+
+  const history = current.messages
+    .filter(message =>
+      !message.pending &&
+      (message.role === "user" || (message.role === "assistant" && message.remote))
+    )
+    .slice(-20);
+
+  const messages = [];
+  for (const message of history) {
+    if (!message.text && !(message.files || []).length) continue;
+    messages.push(await messageForAPI(message));
+  }
+
+  const result = await astraAPI("chat", {
+    model: settings.model,
+    messages
+  }, requestController.signal);
+
+  const responseText = extractAssistantText(result);
+
+  requestController = null;
+
+  return {
+    text: responseText,
+    requestId: result?.requestId || null
+  };
+}
+
+/* ==========================================
+   INITIALIZATION
+========================================== */
+
+applySettings();
+syncPin();
+updateSend();
+
+document.addEventListener("visibilitychange",()=>{
+  if (!document.hidden) {
+    lastFrame = 0;
+    updateViewport();
+  }
+});
+
+</script>
+</body>
+</html>
