@@ -15,10 +15,10 @@ const HOST = "0.0.0.0";
 
 // ВСТАВЬ СВОЙ API KEY
 const API_URL = "https://ai.starimg.ru/v1";
-const API_KEY = "";
+const API_KEY: process.env.API_KEY;
 
 // ПАРОЛЬ ДЛЯ ВХОДА В ASTRA
-const PASSWORD = "";
+const PASSWORD: process.env.PASSWORD;
 
 // HTML
 const index = await readFile(
