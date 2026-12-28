@@ -22,7 +22,7 @@ const PASSWORD: process.env.PASSWORD;
 
 // HTML
 const index = await readFile(
-  new URL("./public/index.html", import.meta.url)
+  new URL("index.html", import.meta.url)
 );
 
 // ======================================================
